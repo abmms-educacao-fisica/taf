@@ -62,6 +62,7 @@ h2{font:600 24px/1.15 var(--cond);margin:0}
 label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
 input,select,textarea{border:1px solid var(--line);border-radius:6px;background:var(--surf);padding:8px 9px;min-width:0;color:var(--ink)}
 input:disabled{background:var(--soft);color:var(--mut)}
+input[aria-invalid=true]{border-color:var(--g0);box-shadow:0 0 0 2px var(--g0)}
 .folha{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:4px 16px}
 .vazio{padding:28px 4px;color:var(--mut)}
 
@@ -661,7 +662,7 @@ function efRow(p,a){
     <label class="nome">Identificação<input data-k="nome" value="${esc(p.nome)}" placeholder="Posto e nome de guerra"></label>
     <label>Matrícula<input data-k="matricula" value="${esc(p.matricula)}" inputmode="numeric" placeholder="Opcional"></label>
     <label>Sexo<select data-k="sexo" data-r>${o('','',p.sexo)}${o('M','Masculino',p.sexo)}${o('F','Feminino',p.sexo)}</select></label>
-    <label>Nascimento<input type="date" data-k="nasc" data-r value="${p.nasc||''}"></label>
+    <label>Nascimento<input data-nasc inputmode="numeric" autocomplete="off" maxlength="10" placeholder="dd/mm/aaaa" value="${br(p.nasc)}"></label>
     <div class="idade"><span>Idade</span><b>${q.idade||'–'}</b></div>
     <label>Chamada<select data-k="chamada" data-r>${o('','1ª',p.chamada)}${o('2','2ª',p.chamada)}</select></label>
     ${q.idade>=40&&q.idade<54?`<label>Membros superiores<select data-k="opcao" data-r>${o('','Flexão e barra (÷5)',p.opcao)}${o('flx','Só flexão (÷4)',p.opcao)}${o('bar','Só barra (÷4)',p.opcao)}</select></label>`:''}
@@ -1022,6 +1023,14 @@ view.addEventListener('input',e=>{
   const t=e.target;
   if(t.dataset.a){const a=av();a[t.dataset.a]=t.value;save();if(t.dataset.a==='titulo')$('#sel').selectedOptions[0].text=t.value||'Sem título';return}
   if(t.dataset.pend!==undefined){soPend=t.checked;renderView();return}
+  if(t.dataset.nasc!==undefined){ // máscara dd/mm/aaaa: só números, barras automáticas; grava quando a data é válida
+    const v=t.value.replace(/\D/g,'').slice(0,8), row=t.closest('[data-id]'), p=pessoa(row.dataset.id);
+    t.value=v.replace(/^(\d{2})(\d)/,'$1/$2').replace(/^(\d{2}\/\d{2})(\d)/,'$1/$2');
+    const iso=v.length===8?`${v.slice(4)}-${v.slice(2,4)}-${v.slice(0,2)}`:'', dt=iso&&new Date(iso+'T00:00:00');
+    const ok=iso&&dt.getDate()==+v.slice(0,2)&&dt.getMonth()+1==+v.slice(2,4)&&+v.slice(4)>=1940&&iso<=hoje();
+    t.setAttribute('aria-invalid',v.length===8&&!ok);
+    if(ok||!v){p.nasc=ok?iso:'';save();row.querySelector('.idade b').textContent=comIdade(p,av()).idade||'–';renderAbas()}
+    return}
   const k=t.dataset.k; if(!k||t.dataset.r!==undefined) return;
   const row=t.closest('[data-id]'),p=pessoa(row.dataset.id); p[k]=t.value; save();
   const cel=t.closest('.cel'); if(!cel) {if(k==='nome'){renderAbas();const b=row.querySelector('summary b');if(b)b.textContent=t.value||'Novo militar'}return}
@@ -1043,14 +1052,14 @@ view.addEventListener('change',e=>{
     save(); if(t.dataset.q!=null){redesenha(row);document.querySelector(`[data-id="${row.dataset.id}"] details.sd-bl`).open=true} return}
   if(t.dataset.r===undefined) return;
   const row=t.closest('[data-id]'),p=pessoa(row.dataset.id); p[t.dataset.k]=t.value; save();
-  // data dispara "change" a cada dígito do ano: só atualiza a idade, sem redesenhar (senão perde o foco)
-  if(t.type==='date'){row.querySelector('.idade b').textContent=comIdade(p,av()).idade||'–';return}
   redesenha(row);
 });
 view.addEventListener('focusout',e=>{
   const t=e.target;
   // datas do plano: recalcula só ao sair do campo (o "change" dispara a cada dígito do ano)
-  if(t.dataset.a==='planoIni'||t.dataset.a==='planoTaf'){renderAbas();renderView();return} if(t.type!=='date'||t.dataset.r===undefined) return;
+  if(t.dataset.a==='planoIni'||t.dataset.a==='planoTaf'){renderAbas();renderView();return}
+  if(t.dataset.nasc===undefined) return; // nascimento: ao sair, redesenha só se a idade mudou a escolha de flexão/barra
+  if(t.getAttribute('aria-invalid')==='true') return;
   const row=t.closest('[data-id]'),i=comIdade(pessoa(row.dataset.id),av()).idade;
   if((i>=40&&i<54)!==!!row.querySelector('[data-k="opcao"]')) redesenha(row);
 });
