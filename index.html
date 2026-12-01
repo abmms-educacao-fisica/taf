@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAF · Avaliação Física</title>
+<style>
+:root{
+  --bg:#EEF1EF; --surf:#FFFFFF; --ink:#13233A; --mut:#5B6B7A; --line:#D3DAD7; --soft:#F4F6F5;
+  --navy:#13233A; --red:#C8102E;
+  --g0:#B42318; --g6:#B25E09; --g7:#1D5FA8; --g8:#2E7D4F; --g10:#14532D;
+  --cond: Bahnschrift,"DIN Alternate","Roboto Condensed","sans-serif-condensed","Arial Narrow",sans-serif;
+  --text: system-ui,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0F1A28; --surf:#16253A; --ink:#E8EEF2; --mut:#93A4B4; --line:#2A3B52; --soft:#1B2C43;
+  --g0:#E5484D; --g6:#E2902B; --g7:#4C8FE0; --g8:#3FA66A; --g10:#2F8F57;
+}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 var(--text);background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--g7);outline-offset:2px}
+
+/* topo */
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--red);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top strong{font:700 26px/1 var(--cond);font-stretch:condensed;letter-spacing:.5px;margin-right:auto}
+.top select{background:#ffffff14;border:1px solid #ffffff40;border-radius:6px;padding:7px 8px;max-width:min(320px,100%);color:#fff}
+.top select option{color:#13233A}
+.top button,.menu summary{background:transparent;border:1px solid #ffffff55;color:#fff;border-radius:6px;padding:7px 12px;cursor:pointer}
+.menu{position:relative}
+.menu summary{list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;right:0;top:calc(100% + 6px);background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;flex-direction:column;min-width:230px;z-index:5;box-shadow:0 8px 24px #0003}
+.menu div button{background:none;border:0;color:inherit;text-align:left;padding:9px 10px;border-radius:5px}
+.menu div button:hover{background:var(--soft)}
+.menu div .perigo{color:var(--g0)}
+
+/* abas */
+nav{display:flex;overflow-x:auto;background:var(--surf);border-bottom:1px solid var(--line);padding:0 8px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.menu .so-m{display:none}
+@media (max-width:620px){
+  .top{flex-wrap:nowrap;padding:8px 12px}
+  .top strong{margin-right:0}
+  .top select{flex:1;max-width:none;min-width:0;width:0}
+  .top .so-d{display:none}
+  .menu .so-m{display:block}
+  nav{box-shadow:inset -18px 0 12px -12px #0002}
+}
+nav button{flex:0 0 auto;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px 8px;cursor:pointer;color:var(--mut);display:flex;flex-direction:column;align-items:flex-start}
+nav button span{font:600 17px/1.1 var(--cond)}
+nav button small{font-size:12px;font-variant-numeric:tabular-nums}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h2{font:600 24px/1.15 var(--cond);margin:0}
+.mut{color:var(--mut)}
+.pri,.sec{border-radius:6px;padding:9px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surf)}
+.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.pri{background:#E8EEF2;color:#13233A;border-color:#E8EEF2}}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+input,select,textarea{border:1px solid var(--line);border-radius:6px;background:var(--surf);padding:8px 9px;min-width:0;color:var(--ink)}
+input:disabled{background:var(--soft);color:var(--mut)}
+.folha{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:4px 16px}
+.vazio{padding:28px 4px;color:var(--mut)}
+
+/* dados */
+.form{display:grid;gap:22px}
+.bloco{display:grid;gap:10px}
+.bloco h3{font:600 18px var(--cond);margin:0}
+.duas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.periodo{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.periodo b{font:600 16px var(--cond);min-width:92px;padding-bottom:9px}
+.periodo span{padding-bottom:9px;color:var(--mut)}
+
+/* efetivo */
+.ef{border-bottom:1px solid var(--line)}
+.ef:last-child{border-bottom:0}
+.ef summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer;min-height:56px}
+.ef summary::-webkit-details-marker{display:none}
+.ef summary div{flex:1;min-width:0}
+.ef summary b{display:block;font-weight:600}
+.ef summary small{color:var(--mut)}
+.ef summary .ed{color:var(--g7);font-size:14px;padding:6px 0}
+.ef[open] summary .ed{color:var(--mut)}
+.ef[open] summary .ed::before{content:'Fechar';}
+.ef[open] summary .ed span{display:none}
+.ef .campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-items:end;padding:0 0 16px}
+.ef .nome{grid-column:span 2}
+@media (max-width:420px){.ef .nome{grid-column:1/-1}}
+.ef .idade{display:flex;flex-direction:column;font-size:13px;color:var(--mut);min-width:54px}
+.ef .idade b{font:700 24px/1.4 var(--cond);color:var(--ink)}
+.rm{background:none;border:0;color:var(--mut);padding:8px;cursor:pointer;text-decoration:underline}
+
+/* estação */
+.est{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.local{font:700 34px/1 var(--cond);font-stretch:condensed}
+.prog{min-width:220px}
+.prog b{font:700 20px var(--cond)}
+.trilha{height:8px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+.trilha i{display:block;height:100%;background:var(--g8);transition:width .3s}
+.chk{flex-direction:row;align-items:center;gap:6px;margin-top:8px}
+.lin{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:12px 20px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.lin:last-child{border-bottom:0}
+.who b{display:block;font-weight:600}
+.who small{color:var(--mut)}
+.aviso{color:var(--g6)}
+.cels{display:flex;flex-wrap:wrap;gap:14px 24px}
+.cel{display:grid;grid-template-columns:auto 56px;grid-template-rows:auto auto;column-gap:10px;align-items:end}
+.cel label{grid-row:1}
+.cel input{font:600 22px var(--cond);font-variant-numeric:tabular-nums;width:116px;height:46px}
+.cel select{padding:4px 6px;font-size:13px}
+.cel .ctl{display:flex;gap:6px;align-items:center}
+.nf{border:1px solid var(--line);background:var(--surf);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer;color:var(--mut);min-height:36px}
+.cel select{min-height:36px}
+.nf[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--surf)}
+.nota{grid-row:1;width:56px;height:56px;border-radius:10px;border:2px dashed var(--line);display:grid;place-items:center;font:700 30px/1 var(--cond);color:#fff}
+.dica{grid-column:1/3;font-size:12px;color:var(--mut);min-height:16px;margin-top:3px}
+.dica.erro{color:var(--g0)}
+.off{color:var(--mut);font-size:13px;align-self:center}
+.g0{background:var(--g0);border:0}.g6{background:var(--g6);border:0}.g7{background:var(--g7);border:0}.g8{background:var(--g8);border:0}.g10{background:var(--g10);border:0}
+@media (max-width:900px){.lin:not(.um){grid-template-columns:1fr;gap:8px}}
+@media (max-width:620px){
+  .lin{grid-template-columns:1fr}.local{font-size:28px}
+  /* prova única: nome e campo na mesma linha, cabe o dobro de militares na tela */
+  .lin.um{grid-template-columns:1fr auto;padding:10px 0}
+  .lin.um .cel label>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .lin.um .cel input{width:96px}
+  .lin.um .dica{text-align:right}
+}
+
+/* resultado */
+.placar{display:flex;flex-wrap:wrap;gap:28px;margin-bottom:18px}
+.placar div{display:flex;flex-direction:column}
+.placar b{font:700 40px/1 var(--cond)}
+.placar span{color:var(--mut);font-size:13px}
+@media (max-width:620px){.placar{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.placar b{font-size:30px}}
+.barra-men{display:flex;height:30px;border-radius:6px;overflow:hidden;margin:6px 0 4px;background:var(--line)}
+.barra-men i{display:grid;place-items:center;color:#fff;font:600 14px var(--cond);font-style:normal}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.provas{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px}
+.provas b{font:700 20px var(--cond)}
+.tab{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font:600 14px var(--cond);color:var(--mut)}
+td:first-child,th:first-child{text-align:left;white-space:normal}
+.tn{font:700 17px var(--cond)}
+.t0{color:var(--g0)}.t6{color:var(--g6)}.t7{color:var(--g7)}.t8{color:var(--g8)}.t10{color:var(--g10)}
+/* plano */
+.pl-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.plano h3{font:700 22px/1.15 var(--cond);margin:0}
+.plano h4{font:600 16px var(--cond);margin:0 0 6px}
+.foco{margin:0;padding-left:18px;line-height:1.6}
+.rit{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0}
+.rit b{font:700 20px var(--cond)}
+.regra{background:var(--soft);border-left:4px solid var(--g7);padding:10px 12px;margin:0 0 14px;font-size:14px}
+.sem{border-top:1px solid var(--line)}
+.sem summary{cursor:pointer;padding:12px 0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;min-height:44px}
+.tp{font-size:13px;padding:2px 8px;border-radius:999px;background:var(--soft)}
+.tp.alivio{background:var(--g7);color:#fff}.tp.polimento{background:var(--g8);color:#fff}
+.dias{width:100%;margin:0 0 14px}
+.dias th{width:84px;text-align:left;vertical-align:top;font:600 17px var(--cond);color:var(--ink)}
+.dias th small{display:block;font:12px var(--text);color:var(--mut)}
+.dias td{text-align:left;white-space:normal;line-height:1.5}
+.dias td div{padding:2px 0}
+.dias .f b{color:var(--g0);font-size:12px;margin-right:4px}
+@media print{
+  #ata .plano h3{font:bold 16px Arial}#ata .plano h4{font:bold 12px Arial;margin:0 0 4px}
+  #ata .duas{display:flex;gap:20px}#ata .sem{break-inside:avoid;border-top:1px solid #999}
+  #ata .sem summary{display:block;padding:4px 0;font-weight:bold}#ata .tp{font-weight:normal}
+  #ata .dias th,#ata .dias td{border:0;border-bottom:1px solid #ddd;text-align:left;padding:2px 4px}
+  #ata .regra{border-left:3px solid #000;padding:4px 8px}#ata select{display:none}
+  #ata .pl-cab{display:block}#ata .modelo{break-inside:avoid;border-top:1px solid #999;margin-top:6px}#ata .modelo p{margin:4px 0}#ata .modelo .sem{border:0}
+}
+/* relatório */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px;background:var(--surf)}
+.seg button{border:0;background:none;padding:10px 18px;cursor:pointer;color:var(--mut);font:600 16px var(--cond);min-height:44px}
+.seg button[aria-selected=true]{background:var(--navy);color:#fff}
+.rel h3{font:600 19px var(--cond);margin:18px 0 8px}.rel h4{font:600 17px var(--cond);margin:16px 0 6px}
+.rel .pri{margin:0;padding-left:20px;display:grid;gap:8px;line-height:1.5}
+.ach{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ach li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline}
+.ach small{grid-column:2}
+@media print{#ata .rel h3{font:bold 13px Arial;margin:10px 0 4px}#ata .rel h4{font:bold 12px Arial;margin:8px 0 3px}#ata .men{color:#000;border:1px solid #000;background:none;padding:0 4px}#ata .placar{display:flex;gap:20px}#ata .placar b{font:bold 18px Arial}#ata .rel td:last-child{text-align:left}}
+/* saúde */
+.sd-bl{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}
+.sd-bl>summary{cursor:pointer;padding:10px 0;min-height:44px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.parq{margin:0;padding-left:20px;display:grid;gap:8px}
+.parq li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.parq .sn{display:flex;gap:6px}
+.parq .sn label{flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:14px;border:1px solid var(--line);border-radius:6px;padding:6px 12px;min-height:40px;cursor:pointer}
+.parq .sn label:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.sd-t td,.sd-t th{font-size:14px}
+.pm td:first-child{white-space:nowrap}.pm th .rm{padding:0 4px;text-decoration:none;font-size:15px}
+.sd-f{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:0}
+.cam{margin:0;padding-left:20px;line-height:1.5;display:grid;gap:8px}
+.cam .mk{font:700 19px var(--cond);color:var(--ink)}
+.diag{align-items:start}
+.men{display:inline-block;padding:3px 9px;border-radius:999px;color:#fff;font-size:12px}
+
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--surf);color:var(--ink);width:min(640px,calc(100% - 32px))}
+dialog textarea{width:100%;min-height:170px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+details.met{margin-top:28px;color:var(--mut);font-size:14px}
+details.met summary{cursor:pointer}
+
+#ata{display:none}
+@media print{
+  body{background:#fff;color:#000}
+  body>*:not(#ata){display:none!important}
+  #ata{display:block;font:11px/1.35 Arial,sans-serif}
+  #ata h2{font:bold 15px Arial}
+  #ata table{width:100%;border-collapse:collapse}
+  #ata th,#ata td{border:1px solid #999;padding:3px 4px;text-align:center;color:#000}
+  #ata td:nth-child(2){text-align:left}
+  .ass{display:flex;gap:30px;margin-top:50px}.ass div{flex:1;border-top:1px solid #000;text-align:center;padding-top:4px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <strong>TAF</strong>
+  <select id="sel" aria-label="Avaliação aberta"></select>
+  <button data-act="nova" class="so-d">Nova avaliação</button>
+  <details class="menu"><summary>Mais</summary>
+    <div>
+      <button data-act="nova" class="so-m">Nova avaliação</button>
+      <button data-act="reteste">Reteste com o mesmo efetivo</button>
+      <button data-act="bk-out">Baixar backup</button>
+      <button data-act="bk-in">Restaurar backup</button>
+      <button data-act="excluir" class="perigo">Excluir avaliação</button>
+    </div>
+  </details>
+  <input type="file" id="bk-file" accept=".json" hidden>
+</header>
+<nav id="abas" role="tablist" aria-label="Etapas"></nav>
+<main id="view"></main>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <h2>Importar lista</h2>
+    <p class="mut">Cole do Excel ou envie um CSV. Primeira linha com os nomes das colunas: <b>nome, sexo, nascimento</b> e, se tiver, <b>chamada, corrida, abdominal, flexao, barra tipo, barra, natacao, marcha</b>. Sem cabeçalho, leio nome, sexo e nascimento.</p>
+    <textarea id="imp-txt" placeholder="nome;sexo;nascimento&#10;Sd Silva;M;14/03/1995&#10;Cb Souza;F;02/11/1983"></textarea>
+    <p><input type="file" id="imp-file" accept=".csv,.txt"></p>
+    <div class="acts"><button class="sec" value="cancel">Cancelar</button><button class="pri" value="ok">Importar</button></div>
+  </form>
+</dialog>
+
+<div id="ata"></div>
+
+<script>
+// regras da NATAF; sem DOM (testado por teste.js)
+// <calc>
+const FAIXAS=[25,30,35,40,45,49,53]; // limite superior das faixas do Anexo A
+const LINHAS=16;
+const T={
+  M:{cor:{t:540,p:40},nat:{t:90,p:10},mar:1760,
+     abd:[60,56,52,48,44,40,36,32,28,24,20,16,12,8,6,4],
+     flx:[46,42,38,34,30,26,22,18,14,10,8,6,4,3,2,1],
+     bd:[13,12,11,10,9,8,7,6,5,4,3,2,1],
+     bi:[60,56,52,48,44,40,36,32,28,24,20,16,15,14,13,12]},
+  F:{cor:{t:690,p:50},nat:{t:110,p:10},mar:1840,
+     abd:[52,48,44,40,36,32,28,24,20,16,12,8,6,4,3,2],
+     flx:[42,38,34,30,26,22,18,14,10,8,6,5,4,3,2,1],
+     bd:[7,6,5,4,3,2,1],
+     bi:[45,41,37,33,29,25,21,17,14,13,12,11,10,9,8,7]}
+};
+const TEMPO={cor:1,nat:1,mar:1};
+const NF='NF'; // "não fez": prova lançada com nota zero
+function seg(txt){
+  const g=String(txt??'').match(/\d+/g); if(!g) return null;
+  if(g.length>=2) return +g[1]<60 ? +g[0]*60 + +g[1] : null;
+  const n=+g[0]; if(g[0].length>=3) return n%100<60 ? Math.floor(n/100)*60+n%100 : null;
+  return n*60;
+}
+function valor(e,raw){
+  if(raw==null||raw===''||raw===NF) return null;
+  if(TEMPO[e]) return seg(raw);
+  const n=Number(String(raw).replace(',','.')); return Number.isFinite(n)&&n>=0 ? n : null;
+}
+function faixa(idade){const i=FAIXAS.findIndex(l=>idade<=l); return i<0?7:i}
+function linhaTempo(s,{t,p}){if(s<=t) return 0; const r=Math.ceil((s-t)/p); return r<LINHAS?r:null}
+function linhaQtd(n,mins){const r=mins.findIndex(m=>n>=m); return r<0?null:r}
+// A tabela é "em escada": cada faixa etária desce uma linha. Nota = 10 − (linha − faixa).
+function notaLinha(r,f){if(r==null) return 0; const n=10-(r-f); return n>10?10:n<1?0:n}
+// ponytail: acima de 65 anos usa a faixa 62-65; na Tabela IV o "10" das faixas 58+ foi lido como "até".
+function baseMarcha(p){return T[p.sexo].mar+80*Math.min(2,Math.max(0,Math.floor((p.idade-54)/4)))}
+function nota(e,raw,p){
+  if(raw===NF) return 0;
+  const v=valor(e,raw); if(v==null) return null;
+  const s=T[p.sexo], f=faixa(p.idade);
+  if(e==='cor'||e==='nat') return notaLinha(linhaTempo(v,s[e]),f);
+  if(e==='abd'||e==='flx') return notaLinha(linhaQtd(v,s[e]),f);
+  if(e==='bar') return notaLinha(linhaQtd(v,s[p.barra==='iso'?'bi':'bd']),f);
+  if(e==='mar'){const b=baseMarcha(p); if(v<=b) return 10; const n=10-Math.ceil((v-b)/40); return n<1?0:n}
+  return null;
+}
+function exigidos(p){
+  if(p.idade>=54) return ['mar'];
+  if(p.idade>=40&&p.opcao==='flx') return ['cor','abd','flx','nat'];
+  if(p.idade>=40&&p.opcao==='bar') return ['cor','abd','bar','nat'];
+  return ['cor','abd','flx','bar','nat'];
+}
+function mencao(mf){return mf>=10?'Excelente':mf>=8?'Muito Bom':mf>=7?'Bom':mf>=6?'Regular':'Insuficiente'}
+function resultado(p){
+  if(!T[p.sexo]||!(p.idade>0)) return null;
+  const ex=exigidos(p), notas={};
+  ex.forEach(e=>notas[e]=nota(e,p[e],p));
+  const falt=ex.filter(e=>notas[e]==null);
+  if(falt.length) return {notas,falt};
+  // soma×100÷(5|4|1) é sempre exato em 2 casas: sem arredondamento.
+  const mf=ex.reduce((a,e)=>a+notas[e],0)*100/ex.length/100;
+  return {notas,falt,mf,mencao:mencao(mf)};
+}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function meta(e,p){
+  if(p[e]===NF) return '';
+  const n=nota(e,p[e],p); if(n==null||n>=10) return '';
+  if(e==='mar') return `Para ${n+1}: até ${fmt(baseMarcha(p)+40*(9-n))}`;
+  const s=T[p.sexo], r=faixa(p.idade)+9-n;
+  if(e==='cor'||e==='nat') return `Para ${n+1}: até ${fmt(s[e].t+s[e].p*r)}`;
+  const iso=e==='bar'&&p.barra==='iso', mins=e==='bar'?s[iso?'bi':'bd']:s[e];
+  return `Para ${n+1}: ${mins[Math.min(r,mins.length-1)]}${iso?' s':''} ou mais`;
+}
+// ── Diagnóstico (Bloco 3): caminho mais barato até a meta
+// ponytail: peso do esforço. 1% de tempo (corrida, natação, marcha) custa ~3x mais treino que 1% de
+// repetições; barra dinâmica 1,5x. Ajustar com a experiência dos instrutores.
+const PESO={cor:3,nat:3,mar:3,abd:1,flx:1,bar:1.5};
+function marcaPara(e,p,k){ // marca mínima que vale a nota k
+  if(e==='mar') return baseMarcha(p)+40*(10-k);
+  const s=T[p.sexo], r=faixa(p.idade)+10-k;
+  if(TEMPO[e]) return s[e].t+s[e].p*r;
+  const mins=e==='bar'?s[p.barra==='iso'?'bi':'bd']:s[e]; return mins[Math.min(r,mins.length-1)];
+}
+const metaPadrao=mf=>mf<6?6:mf<7?7:mf<8?8:10;
+function caminho(p,alvo){
+  const r=resultado(p); if(!r||r.mf==null) return null;
+  const ex=exigidos(p), soma=ex.reduce((a,e)=>a+r.notas[e],0), pontos=Math.max(0,Math.ceil(alvo*ex.length-soma-1e-9));
+  const nivel={...r.notas}, por={}, passos=[]; let falta=pontos;
+  while(falta>0){ // a cada ponto, escolhe a prova onde o próximo ponto custa menos
+    let m=null;
+    for(const e of ex){
+      const k=nivel[e]+1; if(k>10) continue;
+      const atual=valor(e,p[e]), marca=marcaPara(e,p,k);
+      const pct=atual==null?0:Math.max(0,TEMPO[e]?(atual-marca)/atual:(marca-atual)/Math.max(atual,1)); // não fez: basta fazer
+      if(!m||pct*PESO[e]<m.custo) m={e,k,marca,custo:pct*PESO[e]};
+    }
+    if(!m) break;
+    nivel[m.e]=m.k; falta--;
+    if(!por[m.e]) passos.push(por[m.e]={e:m.e,de:r.notas[m.e],nf:p[m.e]===NF,atual:valor(m.e,p[m.e])});
+    Object.assign(por[m.e],{para:m.k,marca:m.marca});
+  }
+  return {mf:r.mf,alvo,pontos,passos,alcancavel:falta===0,nova:(soma+pontos-falta)/ex.length};
+}
+// ── Plano de treino (Bloco 4)
+// ponytail: blocos de 4 semanas (3 de carga + 1 de alívio com mini-reteste); a última semana antes do TAF é polimento.
+// Ritmos de corrida pelo VDOT (Jack Daniels), calculado do tempo dos 2400 m.
+function vdot(seg,dist=2400){const t=seg/60,v=dist/t;return (-4.6+0.182258*v+0.000104*v*v)/(0.8+0.1894393*Math.exp(-0.012778*t)+0.2989558*Math.exp(-0.1932605*t))}
+function ritmoKm(vd,pct){const v=(-0.182258+Math.sqrt(0.182258**2+4*0.000104*(4.6+vd*pct)))/0.000208;return Math.round(60000/v)} // s por km
+const diaUTC=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)}, isoUTC=t=>new Date(t).toISOString().slice(0,10);
+function semanas(ini,fim){
+  const DIA=864e5, d0=diaUTC(ini)-((new Date(diaUTC(ini)).getUTCDay()+6)%7)*DIA; // segunda-feira da semana de início
+  const W=Math.floor((diaUTC(fim)-d0)/(7*DIA)); if(!(W>0)) return [];
+  const nb=Math.max(1,Math.ceil((W-1)/4)); // fases base → desenvolvimento → específico espalhadas pelos blocos
+  return Array.from({length:W},(_,w)=>({n:w+1,ini:isoUTC(d0+w*7*DIA),fim:isoUTC(d0+(w*7+4)*DIA),
+    tipo:W>1&&w===W-1?'polimento':w%4===3?'alivio':'carga',fase:Math.min(2,Math.floor(Math.floor(w/4)*3/nb)),s:w%4}));
+}
+function sessoes(w,ex,foco,atual,meta,rit,p,dias){
+  const {tipo,fase:f,s}=w, car=tipo==='carga', ali=tipo==='alivio', pol=tipo==='polimento', F=e=>foco.includes(e);
+  const pct=car?[.55,.65,.75][f]+.03*s:ali?.45:.5, ser=e=>(car?3:2)+(car&&F(e)?1:0);
+  const rep=(e,k)=>Math.max(1,Math.round(k*atual[e])), iso=p.barra==='iso', km=x=>fmt(x)+'/km', R=x=>fmt(Math.round(x));
+  const forte={
+    cor:()=>pol?`3×400 m no ritmo da prova (${R(meta.cor/6)} cada), 3 min de descanso`:ali?`mini-reteste valendo`
+      :(([n,d])=>`${n}×${d} m em ${R(rit.interv*d/1000)} cada, 2 min de trote entre eles`)([[6,400],[5,600],[4,800]][f]),
+    nat:()=>pol?`2×50 m no ritmo da prova (${R(meta.nat/2)} cada)`:ali?'mini-reteste valendo'
+      :[`8×25 m em ${R(meta.nat/4)} cada, 30 s de descanso`,`6×50 m em ${R(meta.nat/2)} cada, 45 s de descanso`,`3×100 m em ${R(meta.nat)}, 2 min de descanso`][f]+', mais 200 m de técnica',
+    abd:()=>ali?'mini-reteste valendo':`${ser('abd')}×${rep('abd',pct)} repetições, 1 min de descanso`,
+    flx:()=>ali?'mini-reteste valendo':`${ser('flx')}×${rep('flx',pct)} repetições, 1 min de descanso`,
+    bar:()=>ali?'mini-reteste valendo':iso?`${ser('bar')}×${rep('bar',pct)} s no alto, 1 min de descanso`
+      :atual.bar<4?`Negativas: ${ser('bar')}×3 descendo em 5 s, mais 3×15 s pendurado no alto`:`${ser('bar')}×${rep('bar',pct)} repetições, 2 min de descanso`,
+    mar:()=>pol?'20 min de caminhada leve':ali?'mini-reteste valendo':`${[4,5,6][f]}×500 m no ritmo da prova (${R(meta.mar/6)} cada), 2 min de descanso`,
+  };
+  const leve={
+    cor:()=>`${pol?15:ali?20:[25,30,35][f]} min leve (${km(rit.leve)})`,
+    lim:()=>car?`${[15,20,25][f]} min contínuos a ${km(rit.limiar)}`:leve.cor(),
+    abd:()=>`2×${rep('abd',.5)} repetições`, flx:()=>`2×${rep('flx',.5)} repetições`,
+    bar:()=>iso?`3×${rep('bar',.5)} s no alto`:atual.bar<4?'3×2 negativas':`3×${rep('bar',.4)} repetições`,
+    mar:()=>`${car?[30,40,50][f]:30} min de caminhada contínua`,
+  };
+  const it=(e,txt)=>({e,foco:F(e),txt}), ord=l=>l.sort((x,y)=>y.foco-x.foco), solo=ex.filter(e=>['abd','flx','bar'].includes(e));
+  const mar=ex.includes('mar'), cor=ex.includes('cor'), comps=['Sex','Seg','Qua'].slice(0,Math.max(0,dias-2));
+  const ses=[
+    {dia:'Ter',principal:true,itens:ord(mar?[it('mar',forte.mar())]:[it('cor',forte.cor()),...solo.map(e=>it(e,forte[e]()))])},
+    {dia:'Qui',principal:true,itens:ord(mar?[it('mar',leve.mar())]:[...(ex.includes('nat')?[it('nat',forte.nat())]:[]),...(cor&&!comps.length?[it('cor',leve.lim())]:[]),...solo.map(e=>it(e,leve[e]()))])},
+    ...comps.map((d,i)=>({dia:d,principal:false,itens:ord(mar?[it('mar',leve.mar())]:[it('cor',i===0?leve.lim():leve.cor()),...solo.filter(F).map(e=>it(e,leve[e]()))])})),
+  ];
+  return ses.sort((x,y)=>DIAS.indexOf(x.dia)-DIAS.indexOf(y.dia));
+}
+const DIAS=['Seg','Ter','Qua','Qui','Sex'];
+function plano(p,alvo,ini,fim,dias=2){
+  const r=resultado(p); if(!r||r.mf==null) return null;
+  const ex=exigidos(p), c=caminho(p,alvo), foco=c.passos.map(s=>s.e), atual={}, meta={};
+  for(const e of ex){
+    const v=valor(e,p[e]), passo=c.passos.find(s=>s.e===e);
+    meta[e]=passo?passo.marca:v??marcaPara(e,p,6); // foco: marca do caminho; resto: manter a marca atual
+    atual[e]=v??meta[e];                          // não fez: parte da meta
+  }
+  const vd=ex.includes('cor')?vdot(atual.cor):null;
+  const rit=vd&&{leve:ritmoKm(vd,.7),limiar:ritmoKm(vd,.88),interv:ritmoKm(vd,.98)};
+  return {c,foco,meta,atual,rit,semanas:semanas(ini,fim).map(w=>({...w,sessoes:sessoes(w,ex,foco,atual,meta,rit,p,dias)}))};
+}
+// ── Saúde e composição corporal (Bloco 5) – só efetivo da unidade
+// Pollock 7 dobras (Jackson & Pollock 1978; Jackson, Pollock & Ward 1980) + Siri. Conferido: 71,5 mm, 33 anos, M = 10,81%.
+const DOBRAS=['sub','tri','pei','axi','abd','supra','coxa'];
+function pollock7(d,idade,sexo){
+  if(!d||DOBRAS.some(k=>!(+d[k]>0))||!(idade>0)) return null;
+  const S=DOBRAS.reduce((a,k)=>a+ +d[k],0);
+  const D=sexo==='F'?1.097-0.00046971*S+0.00000056*S*S-0.00012828*idade:1.112-0.00043499*S+0.00000055*S*S-0.00028826*idade;
+  return Math.round((495/D-450)*100)/100;
+}
+const imc=(peso,altCm)=>peso>0&&altCm>0?Math.round(peso/(altCm/100)**2*100)/100:null;
+const classImc=i=>i==null?'':i<18.5?'Baixo peso':i<25?'Adequado':i<30?'Sobrepeso':i<35?'Obesidade grau I':i<40?'Obesidade grau II':'Obesidade grau III';
+const parqApto=r=>Array.isArray(r)&&r.length===7&&r.every(x=>x===true||x===false)?r.every(x=>x===false):null; // null = incompleto
+// %G e IMC da medida: Pollock calcula pelas dobras; bioimpedância usa o valor do aparelho
+function medCalc(m,p){
+  const gc=m.metodo==='pollock'?pollock7(m.dobras,idadeEm(p.nasc,m.data),p.sexo):(m.gc===''||m.gc==null?null:+m.gc);
+  return {gc,imc:imc(+m.peso,+m.altura)??(m.imc?+m.imc:null)};
+}
+
+// ── Relatório (Bloco 6): regras explícitas, cada uma com a fonte. nivel 3 = alerta, 2 = atenção, 1 = informação
+const FONTE={parq:'PAR-Q',pa:'Diretriz Brasileira de Hipertensão 2020',cint:'OMS, circunferência da cintura',imc:'OMS, IMC',
+  gc:'ACE, faixas de % de gordura',acsm:'ACSM, treino de força 2 a 3 vezes por semana',nataf:'NATAF',comp:'Fisiologia do exercício: barra e corrida dependem da massa corporal'};
+const GC_FIT={M:17,F:24}, GC_ALTO={M:25,F:32}; // ACE: faixa "fitness" até 17% (H) / 24% (M); "obesidade" a partir de 25% / 32%
+function achados(p,r,s,ref){
+  const A=[], add=(nivel,area,texto,fonte)=>A.push({nivel,area,texto,fonte}), sx=p.sexo==='F'?'F':'M';
+  const ap=parqApto(s?.parq?.r);
+  if(ap===false) add(3,'Saúde','PAR-Q com resposta SIM: começar o treino só com liberação médica.',FONTE.parq);
+  else if(ap==null) add(2,'Saúde','PAR-Q não respondido: responder antes de começar o plano de treino.',FONTE.parq);
+  const ms=[...(s?.medidas||[])].sort((a,b)=>a.data<b.data?1:-1);
+  const ult=k=>ms.find(m=>m[k]!==''&&m[k]!=null);
+  const mp=ult('pas'), pas=mp&&+mp.pas, pad=mp&&+mp.pad;
+  if(mp&&(pas>=140||pad>=90)) add(3,'Saúde',`Pressão ${pas}/${pad}: faixa de hipertensão. Avaliação médica antes de treino intenso.`,FONTE.pa);
+  else if(mp&&(pas>=130||pad>=85)) add(2,'Saúde',`Pressão ${pas}/${pad}: pré-hipertensão. Medir de novo e mostrar ao médico; treino aeróbico regular ajuda a baixar.`,FONTE.pa);
+  // cintura: a mais recente entre bioimpedância e perimetria
+  const mc=[...ms,...(s?.perim||[])].filter(m=>m.cintura!==''&&m.cintura!=null).sort((a,b)=>a.data<b.data?1:-1)[0], c=mc&&+mc.cintura, [c1,c2]=sx==='F'?[80,88]:[94,102];
+  if(mc&&c>=c2) add(3,'Saúde',`Cintura ${c} cm: risco cardiovascular muito aumentado (a partir de ${c2} cm).`,FONTE.cint);
+  else if(mc&&c>=c1) add(2,'Saúde',`Cintura ${c} cm: risco cardiovascular aumentado (a partir de ${c1} cm).`,FONTE.cint);
+  const comGc=ms.map(m=>({m,...medCalc(m,p)})).filter(x=>x.gc!=null), g=comGc[0];
+  const gtx=g&&`Gordura ${String(g.gc).replace('.',',')}% (${g.m.metodo==='pollock'?'dobras':'bioimpedância'})`;
+  // peso-alvo só quando há risco (faixa de obesidade ou cintura de risco); na faixa média a orientação é recomposição
+  if(g&&g.gc>GC_FIT[sx]&&!(g.gc>=GC_ALTO[sx]||(mc&&c>=c1))) add(1,'Composição',`${gtx}: faixa média. Para melhorar, priorize treino de força (ganhar músculo) mais do que perder peso.`,FONTE.gc);
+  if(g&&g.gc>GC_FIT[sx]&&(g.gc>=GC_ALTO[sx]||(mc&&c>=c1))&&+g.m.peso>0){
+    const meta=Math.max(GC_FIT[sx],Math.ceil(g.gc-4)), alvo=+g.m.peso*(1-g.gc/100)/(1-meta/100);
+    add(g.gc>=GC_ALTO[sx]?3:2,'Composição',`Gordura ${String(g.gc).replace('.',',')}% (${g.m.metodo==='pollock'?'dobras':'bioimpedância'}). Meta até o próximo TAF: ${meta}%, cerca de ${String(Math.round(alvo*10)/10).replace('.',',')} kg mantendo a massa magra (hoje ${String(+g.m.peso).replace('.',',')} kg).`,FONTE.gc);
+    if(r?.notas&&((r.notas.cor??10)<10||(r.notas.bar??10)<10)) add(2,'Composição e TAF','Perder gordura melhora a barra (você levanta o próprio peso) e a corrida (menos massa para carregar).',FONTE.comp);
+  }
+  const mi=ms.map(m=>medCalc(m,p).imc).find(x=>x!=null);
+  if(mi>=30) add(2,'Composição',`IMC ${String(mi).replace('.',',')}: obesidade pela OMS.`,FONTE.imc);
+  else if(mi>=25&&g&&g.gc<=GC_FIT[sx]) add(1,'Composição',`IMC ${String(mi).replace('.',',')} acima de 25, mas a gordura está boa: o peso vem da massa muscular.`,FONTE.imc);
+  const mm=ms.filter(m=>m.mme!==''&&m.mme!=null);
+  if(mm.length>1&&mm[0].metodo===mm[1].metodo&&+mm[0].mme-+mm[1].mme<=-1) add(2,'Composição',`Perdeu ${String(Math.round((+mm[1].mme-+mm[0].mme)*10)/10).replace('.',',')} kg de músculo desde ${mm[1].data.split('-').reverse().join('/')}: manter força 2 a 3 vezes por semana e avaliar a alimentação com nutricionista.`,FONTE.acsm);
+  if(!ms.length) add(2,'Composição','Sem medida de composição corporal: importar a bioimpedância.',FONTE.gc);
+  else if((Date.parse(ref)-Date.parse(ms[0].data))/864e5>180) add(2,'Composição','Última medida há mais de 6 meses: refazer a bioimpedância.','Acompanhamento semestral, uma medida por TAF');
+  if(r?.notas) for(const [e,n] of Object.entries(r.notas)){
+    if(p[e]==='NF') add(3,'TAF',`${EX_NOME[e]}: não fez. Fazer a prova recupera pontos sem precisar melhorar nada.`,FONTE.nataf);
+    else if(n!=null&&n<6) add(3,'TAF',`${EX_NOME[e]}: nota ${n}, abaixo de 6.`,FONTE.nataf);
+  }
+  return A.sort((x,y)=>y.nivel-x.nivel);
+}
+const EX_NOME={cor:'Corrida',abd:'Abdominal',flx:'Flexão',bar:'Barra',nat:'Natação',mar:'Marcha'};
+
+// Leitura do relatório de bioimpedância do CBMMS (Sanny). Recebe os textos de cada página na ordem do PDF
+// (pdf.js no app; o servidor futuro usa a mesma função). Devolve a última avaliação completa + o histórico do relatório.
+function lerBio(p1,p2=[]){
+  const num=s=>String(s).replace(/[^\d,.]/g,'').replace(',','.'), iso=s=>{const [d,m,a]=s.split('/');return `${a.length===2?'20'+a:a}-${m}-${d}`};
+  if(!/^\d\d\/\d\d\/\d\d$/.test(p1[1]||'')||!/cm$/.test(p1[5]||'')) throw new Error('não parece um relatório de bioimpedância do CBMMS');
+  const nome=p1[2].replace(/\s*\d{6,}\s*$/,''), matricula=(p1[2].match(/(\d{6,})\s*$/)||[])[1]||'', sexo=/^f/i.test(p1[4])?'F':'M', altura=num(p1[5]);
+  const fim=p2.findIndex(x=>/^Circunfer/.test(x)), h=p2.slice(1,fim<0?p2.length:fim), medidas=[];
+  for(let g=0;g+6<h.length;g+=7){
+    const [peso,,mlg,gc,mme,imc,data]=h.slice(g,g+7);
+    if(!/^\d\d\/\d\d\/\d\d$/.test(data)) throw new Error('histórico fora do padrão');
+    medidas.push({id:'bio'+iso(data),data:iso(data),metodo:'bio',peso,imc,gc,mlg,mme});
+  }
+  if(!medidas.length){ // relatório sem histórico: usa a página 1
+    const c=p1.slice(p1.findLastIndex(x=>/ohms$/.test(x))+1);
+    medidas.push({id:'bio'+iso(p1[1]),data:iso(p1[1]),metodo:'bio',peso:num(p1[6]),gc:num(c[1]),mlg:num(c[18]),mme:num(c[20])});
+  }
+  const ult=medidas.reduce((a,m)=>m.data>a.data?m:a); ult.altura=altura; delete ult.imc; // com altura, o app calcula o IMC
+  const conc=p2.join(' ');
+  for(const [k,rx] of [['cintura',/Cintura\s*([\d,]+)/],['abdomen',/Abdominal\s*([\d,]+)/],['quadril',/Quadril\s*([\d,]+)\s*cm/],['pas',/Sist\S*\s*(\d+)/],['pad',/Diast\S*\s*(\d+)/],['fc',/Card\S*\s*(\d+)/]]){
+    const m=conc.match(rx); if(m) ult[k]=num(m[1]);
+  }
+  ult.obs='Bioimpedância CBMMS ('+p1[0]+')';
+  return {nome,matricula,sexo,medidas};
+}
+const normNome=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().split(/\s+/).filter(Boolean);
+// Liga o relatório ao militar: 1º pela matrícula; 2º pelo nome completo; 3º nome parecido (mesmo primeiro nome e só
+// uma palavra diferente, ex.: erro de digitação "Souza"/"Sousa") — esse último volta com exato:false para o instrutor confirmar.
+function acharMilitar(pessoas,nome,mat){
+  const nm=s=>String(s||'').replace(/\D/g,'');
+  if(nm(mat)){const m=pessoas.filter(p=>nm(p.matricula)===nm(mat));if(m.length===1) return {p:m[0],exato:true}}
+  const alvo=normNome(nome), falta=p=>{const n=normNome(p.nome);return alvo.filter(t=>!n.includes(t)).length};
+  const ex=pessoas.filter(p=>falta(p)===0); if(ex.length) return ex.length===1?{p:ex[0],exato:true}:{varios:true};
+  const pa=alvo.length>=3?pessoas.filter(p=>normNome(p.nome).includes(alvo[0])&&falta(p)===1):[];
+  return pa.length===1?{p:pa[0],exato:false}:pa.length>1?{varios:true}:{};
+}
+function idadeEm(nasc,ref){
+  if(!nasc) return '';
+  const [y,m,d]=nasc.split('-').map(Number), [ry,rm,rd]=ref.split('-').map(Number);
+  const i=ry-y-((rm<m||(rm===m&&rd<d))?1:0); return i>0&&i<100?i:'';
+}
+// </calc>
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const hoje=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const br=d=>d?d.split('-').reverse().join('/'):'';
+const EX={cor:'Corrida 2400 m',abd:'Abdominal',flx:'Flexão',bar:'Barra',nat:'Natação 100 m',mar:'Marcha 3000 m'};
+const rotulo=(e,q)=>e==='flx'?(q.sexo==='F'?'Flexão 6 apoios':'Flexão 4 apoios'):EX[e];
+const ABAS=[
+  {id:'dados',nome:'Dados'},
+  {id:'efetivo',nome:'Efetivo'},
+  {id:'cor',nome:'Corrida',ex:['cor'],loc:'locCor'},
+  {id:'solo',nome:'Solo',ex:['abd','flx','bar'],loc:'locSolo'},
+  {id:'nat',nome:'Natação',ex:['nat'],loc:'locNat'},
+  {id:'mar',nome:'Marcha',ex:['mar'],loc:'locCor'},
+  {id:'res',nome:'Resultado'},
+  {id:'diag',nome:'Diagnóstico'},
+  {id:'plano',nome:'Plano'},
+  {id:'saude',nome:'Saúde'},
+  {id:'rel',nome:'Relatório'}];
+const KEY='taf-cbmms-v1';
+
+let db; try{db=JSON.parse(localStorage.getItem(KEY))}catch{} db=db||{avaliacoes:[],atual:null};
+let aba='efetivo', soPend=false, milPlano=null, relModo='unidade';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch{alert('Não foi possível salvar neste aparelho. Baixe um backup agora.')}}
+const av=()=>db.avaliacoes.find(a=>a.id===db.atual);
+const pessoa=id=>av().pessoas.find(p=>p.id===id);
+// saúde fica fora da avaliação: acompanha o militar de um TAF para o outro (mesmo id)
+const saude=id=>{db.saude=db.saude||{};return db.saude[id]=db.saude[id]||{medidas:[]}};
+// junta medidas sem duplicar (mesma data e método = atualiza) e mantém o PAR-Q se não vier outro
+function juntarSaude(id,s){
+  const cur=saude(id), k=m=>m.data+'|'+m.metodo;
+  for(const m of s.medidas||[]){const i=cur.medidas.findIndex(x=>k(x)===k(m));i>=0?cur.medidas[i]={...m,id:cur.medidas[i].id}:cur.medidas.push(m)}
+  cur.perim=cur.perim||[];
+  for(const m of s.perim||[]){const i=cur.perim.findIndex(x=>x.data===m.data);i>=0?cur.perim[i]={...m,id:cur.perim[i].id}:cur.perim.push(m)}
+  if(s.parq) cur.parq=s.parq;
+}
+// pdf.js (Mozilla) só é baixado na hora de importar; o resto do app segue sem internet
+let pdfjsP=null;
+function pdfjs(){
+  const CDN='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/';
+  return pdfjsP=pdfjsP||(async()=>{
+    const lib=await import(CDN+'pdf.min.mjs');
+    const w=await (await fetch(CDN+'pdf.worker.min.mjs')).text(); // worker via blob: funciona também abrindo o app como arquivo
+    lib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([w],{type:'text/javascript'}));
+    return lib;
+  })().catch(e=>{pdfjsP=null;throw e});
+}
+async function textoPdf(file){
+  const lib=await pdfjs(), doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise, pags=[];
+  for(let i=1;i<=Math.min(doc.numPages,2);i++) pags.push((await (await doc.getPage(i)).getTextContent()).items.map(x=>x.str.trim()).filter(Boolean));
+  return pags;
+}
+let avisoImport='';
+async function importarBio(files){
+  const a=av(), ok=[], prob=[];
+  for(const f of files){
+    try{
+      const [p1,p2]=await textoPdf(f), r=lerBio(p1,p2), m=acharMilitar(a.pessoas,r.nome,r.matricula), p=m.p;
+      if(!p){prob.push(`${f.name}: ${r.nome} ${m.varios?'combina com mais de um militar':'não está no Efetivo desta avaliação'}`);continue}
+      if(!m.exato&&!confirm(`O relatório ${f.name} está em nome de "${r.nome}".\n\nÉ ${p.nome}?`)){prob.push(`${f.name}: ${r.nome} não foi ligado (não confirmado)`);continue}
+      if(p.sexo&&p.sexo!==r.sexo){prob.push(`${f.name}: sexo do relatório diferente do Efetivo (${p.nome})`);continue}
+      if(r.matricula&&!p.matricula) p.matricula=r.matricula; // próximas importações ligam pela matrícula
+      juntarSaude(p.id,{medidas:r.medidas}); ok.push(p.nome+(m.exato?'':` (nome no relatório: ${r.nome})`));
+    }catch(e){prob.push(`${f.name}: ${/fetch|import|network|Failed/i.test(e.message)?'sem internet para ler o PDF':e.message}`)}
+  }
+  save();
+  avisoImport=`<div class="regra" style="border-left-color:${prob.length?'var(--g6)':'var(--g8)'}"><b>${ok.length} relatório${ok.length===1?'':'s'} importado${ok.length===1?'':'s'}.</b>${ok.length?' '+ok.map(esc).join(', ')+'.':''}${prob.length?`<br>Conferir: <ul style="margin:4px 0 0">${prob.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`;
+}
+// idade calculada no 1º dia da chamada em que o militar faz o teste
+const refData=(p,a)=>(p.chamada==='2'&&a.ch2i)||a.ch1i||a.data||hoje();
+const comIdade=(p,a)=>({...p,idade:p.nasc?idadeEm(p.nasc,refData(p,a)):p.idade});
+const pronto=q=>!!T[q.sexo]&&q.idade>0;
+const lancado=(q,e)=>q[e]===NF||valor(e,q[e])!=null;
+const gc=n=>n==null?'':n<6?'g0':n<7?'g6':n<8?'g7':n<10?'g8':'g10';
+const calcTodos=a=>a.pessoas.map(p=>{const q=comIdade(p,a);return {p,q,r:p.situacao==='ausente'?null:resultado(q)}});
+
+function estado(p,a,t){ // null = não faz esta prova
+  if(p.situacao==='ausente') return null;
+  const q=comIdade(p,a); if(!pronto(q)) return null;
+  const ex=exigidos(q).filter(e=>t.ex.includes(e)); if(!ex.length) return null;
+  return ex.every(e=>lancado(q,e));
+}
+function progresso(a,t){let tot=0,ok=0;for(const p of a.pessoas){const s=estado(p,a,t);if(s!=null){tot++;if(s)ok++}}return {tot,ok}}
+const abasVisiveis=a=>ABAS.filter(t=>t.id!=='mar'||a.pessoas.some(p=>comIdade(p,a).idade>=54));
+const periodo=(i,f)=>i?(f&&f!==i?`${br(i)} a ${br(f)}`:br(i)):'';
+const chamadas=a=>[a.ch1i&&`1ª chamada ${periodo(a.ch1i,a.ch1f)}`,a.ch2i&&`2ª chamada ${periodo(a.ch2i,a.ch2f)}`].filter(Boolean).join(', ');
+
+// ── telas
+function render(){
+  $('#sel').innerHTML=db.avaliacoes.map(a=>`<option value="${a.id}"${a.id===db.atual?' selected':''}>${esc(a.titulo||'Sem título')}</option>`).join('');
+  $('#sel').hidden=!db.avaliacoes.length;
+  const a=av(); $('#abas').hidden=!a;
+  if(!a){$('#view').innerHTML=`<div class="vazio"><h2>Nenhuma avaliação ainda</h2><p>Crie a avaliação do TAF para cadastrar o efetivo e lançar os resultados.</p><button class="pri" data-act="nova">Criar avaliação</button></div>`;return}
+  if(!abasVisiveis(a).some(t=>t.id===aba)) aba='efetivo';
+  renderAbas(); renderView();
+}
+function renderAbas(){
+  const a=av();
+  $('#abas').innerHTML=abasVisiveis(a).map(t=>{
+    let sub='';
+    if(t.id==='efetivo') sub=`${a.pessoas.length} militares`;
+    else if(t.ex){const {tot,ok}=progresso(a,t);sub=`${ok} de ${tot}`}
+    else if(t.id==='res'){const n=calcTodos(a).filter(x=>x.r?.mf!=null).length;sub=`${n} com média`}
+    else if(t.id==='diag'){const n=calcTodos(a).filter(x=>x.r?.mf!=null&&x.r.mf<10).length;sub=`${n} podem subir`}
+    else if(t.id==='rel'){const n=relTodos(a).filter(x=>x.ach.some(c=>c.nivel===3)).length;sub=n?`${n} com alerta`:'unidade e individual'}
+    else if(t.id==='saude'){const n=a.pessoas.filter(p=>parqApto(saude(p.id).parq?.r)!=null).length;sub=`PAR-Q ${n} de ${a.pessoas.length}`}
+    else if(t.id==='plano'){if(!a.planoIni){a.planoIni=hoje();a.planoTaf=a.planoTaf||proxTaf(a.planoIni);save()}sub=a.planoTaf?'até '+br(a.planoTaf):'defina o TAF'}
+    else sub=a.ch1i?br(a.ch1i):'preencher';
+    return `<button role="tab" aria-selected="${t.id===aba}" data-aba="${t.id}"><span>${t.nome}</span><small>${sub}</small></button>`;
+  }).join('');
+  $('#abas [aria-selected=true]')?.scrollIntoView({inline:'nearest',block:'nearest'}); // no celular a aba ativa não some à direita
+}
+function renderView(){
+  const a=av(), t=ABAS.find(x=>x.id===aba);
+  $('#view').innerHTML=aba==='dados'?vDados(a):aba==='efetivo'?vEfetivo(a):aba==='res'?vResultado(a):aba==='diag'?vDiag(a):aba==='plano'?vPlano(a):aba==='saude'?vSaude(a):aba==='rel'?vRel(a):vEstacao(a,t);
+}
+
+function vDados(a){
+  const i=(k,lab,tipo='text',ph='')=>`<label>${lab}<input data-a="${k}" type="${tipo}" value="${esc(a[k])}" placeholder="${ph}"></label>`;
+  const per=(n,ki,kf)=>`<div class="periodo"><b>${n}</b><label>De<input type="date" data-a="${ki}" value="${a[ki]||''}"></label><span>a</span><label>Até<input type="date" data-a="${kf}" value="${a[kf]||''}"></label></div>`;
+  return `<div class="cab"><h2>Dados da avaliação</h2></div>
+  <div class="folha" style="padding:18px 16px"><div class="form">
+    <div class="bloco">${i('titulo','Título','text','TAF Regular – Outubro/2026')}</div>
+    <div class="bloco"><h3>Períodos</h3>${per('1ª chamada','ch1i','ch1f')}${per('2ª chamada','ch2i','ch2f')}
+      <p class="mut" style="margin:0">A idade de cada militar é calculada no primeiro dia da chamada em que ele faz o teste.</p></div>
+    <div class="bloco"><h3>Locais das provas</h3><div class="duas">
+      ${i('locCor','Corrida e marcha','text','Parque Ayrton Senna')}${i('locSolo','Abdominal, flexão e barra','text','ABM')}${i('locNat','Natação','text','UFMS')}</div></div>
+    <div class="bloco"><h3>Comissão</h3>${i('comissao','Avaliadores','text','Nomes separados por vírgula')}
+      <label>Observações<textarea data-a="obs" rows="3">${esc(a.obs)}</textarea></label></div>
+  </div></div>`;
+}
+
+function vEfetivo(a){
+  return `<div class="cab"><div><h2>Efetivo</h2><p class="mut" style="margin:2px 0 0">Cadastre quem faz o TAF nesta avaliação.</p></div>
+    <div class="acts"><button class="pri" data-act="add">Adicionar militar</button><button class="sec" data-act="imp">Importar lista</button></div></div>
+  <div class="folha">${a.pessoas.length?a.pessoas.map(p=>efRow(p,a)).join(''):'<p class="vazio">Nenhum militar nesta avaliação. Adicione um por vez ou importe a lista do Excel.</p>'}</div>`;
+}
+function efRow(p,a){
+  const q=comIdade(p,a), o=(v,t,c)=>`<option value="${v}"${(c||'')===v?' selected':''}>${t}</option>`;
+  const resumo=[p.sexo==='M'?'Masculino':p.sexo==='F'?'Feminino':'',q.idade?q.idade+' anos':'',p.chamada==='2'?'2ª chamada':'',p.situacao==='ausente'?'Não realizou':''].filter(Boolean).join(', ');
+  // ponytail: incompleto já abre para preencher; completo fica fechado (lista curta, como agenda de contatos)
+  return `<details class="ef" data-id="${p.id}"${!p.nome||!pronto(q)?' open':''}>
+    <summary><div><b>${esc(p.nome)||'Novo militar'}</b><small>${resumo||'<span class="aviso">Falta sexo e nascimento</span>'}</small></div><span class="ed"><span>Editar</span></span></summary>
+    <div class="campos">
+    <label class="nome">Identificação<input data-k="nome" value="${esc(p.nome)}" placeholder="Posto e nome de guerra"></label>
+    <label>Matrícula<input data-k="matricula" value="${esc(p.matricula)}" inputmode="numeric" placeholder="Opcional"></label>
+    <label>Sexo<select data-k="sexo" data-r>${o('','',p.sexo)}${o('M','Masculino',p.sexo)}${o('F','Feminino',p.sexo)}</select></label>
+    <label>Nascimento<input type="date" data-k="nasc" data-r value="${p.nasc||''}"></label>
+    <div class="idade"><span>Idade</span><b>${q.idade||'–'}</b></div>
+    <label>Chamada<select data-k="chamada" data-r>${o('','1ª',p.chamada)}${o('2','2ª',p.chamada)}</select></label>
+    ${q.idade>=40&&q.idade<54?`<label>Membros superiores<select data-k="opcao" data-r>${o('','Flexão e barra (÷5)',p.opcao)}${o('flx','Só flexão (÷4)',p.opcao)}${o('bar','Só barra (÷4)',p.opcao)}</select></label>`:''}
+    <label>Situação<select data-k="situacao" data-r>${o('','Realiza o TAF',p.situacao)}${o('ausente','Não realizou',p.situacao)}</select></label>
+    ${p.situacao==='ausente'?`<label class="nome">Justificativa<input data-k="just" value="${esc(p.just)}" placeholder="Ex.: atestado, férias, curso"></label>`:''}
+    <button class="rm" data-act="rm">Remover</button>
+  </div></details>`;
+}
+
+function vEstacao(a,t){
+  const rows=a.pessoas.filter(p=>{const s=estado(p,a,t);return s!=null?!(soPend&&s):(p.situacao!=='ausente'&&!pronto(comIdade(p,a))&&!soPend)});
+  return `<div class="est">
+    <div><p class="mut" style="margin:0">${t.nome}${a.ch1i?', '+chamadas(a):''}</p><h2 class="local">${esc(a[t.loc])||'Defina o local na aba Dados'}</h2></div>
+    <div><div class="prog">${prog(a,t)}</div><label class="chk"><input type="checkbox" data-pend${soPend?' checked':''}> Mostrar só pendentes</label></div>
+  </div>
+  <div class="folha">${rows.map(p=>linha(p,a,t)).join('')||`<p class="vazio">${soPend?'Todos lançados nesta prova.':'Ninguém faz esta prova ainda. Cadastre o efetivo com sexo e data de nascimento.'}</p>`}</div>
+  <p class="mut">Tempo: digite 9:40, 9.40 ou 940. Enter passa para o próximo militar.</p>`;
+}
+function prog(a,t){const {tot,ok}=progresso(a,t);return `<b>${ok} de ${tot}</b> <span class="mut">lançados</span><div class="trilha"><i style="width:${tot?ok/tot*100:0}%"></i></div>`}
+function linha(p,a,t){
+  const q=comIdade(p,a), ok=pronto(q), ex=ok?exigidos(q):[];
+  const info=ok?`${q.sexo==='M'?'Masculino':'Feminino'}, ${q.idade} anos${p.chamada==='2'?', 2ª chamada':''}`:'<span class="aviso">Falta sexo ou nascimento no Efetivo</span>';
+  return `<div class="lin${t.ex.length===1?' um':''}" data-id="${p.id}">
+    <div class="who"><b>${esc(p.nome)||'Sem identificação'}</b><small>${info}</small></div>
+    <div class="cels">${ok?t.ex.map(e=>ex.includes(e)?celula(e,q):(t.ex.length>1?`<div class="off">${EX[e]}: dispensado</div>`:'')).join(''):''}</div>
+  </div>`;
+}
+function celula(e,q){
+  const nf=q[e]===NF, n=nota(e,q[e],q), inval=!nf&&q[e]&&valor(e,q[e])==null;
+  let ph=TEMPO[e]?'m:ss':'repetições', extra='';
+  if(e==='bar'){
+    extra=`<select data-k="barra" data-r aria-label="Tipo de barra"><option value="">Dinâmica</option><option value="iso"${q.barra==='iso'?' selected':''}>Isométrica</option></select>`;
+    if(q.barra==='iso') ph='segundos';
+  }
+  const dica=inval?'Formato não reconhecido':nf?'Não fez: nota zero':meta(e,q);
+  return `<div class="cel" data-e="${e}">
+    <label><span>${rotulo(e,q)}</span><input data-k="${e}" inputmode="${TEMPO[e]?'decimal':'numeric'}" placeholder="${ph}" value="${nf?'':esc(q[e])}"${nf?' disabled':''}></label>
+    <div class="nota ${inval?'':gc(n)}" aria-label="Nota">${inval||n==null?'':n}</div>
+    <div class="dica${inval?' erro':''}"><span class="ctl">${extra}<button class="nf" data-nf="${e}" aria-pressed="${nf}">Não fez</button></span> ${dica}</div>
+  </div>`;
+}
+
+function vResultado(a){
+  const rs=calcTodos(a), fin=rs.filter(x=>x.r?.mf!=null), aus=rs.filter(x=>x.p.situacao==='ausente').length;
+  const suf=fin.filter(x=>x.r.mf>=6).length, media=fin.length?(fin.reduce((s,x)=>s+x.r.mf,0)/fin.length).toFixed(2).replace('.',','):'–';
+  const MEN=[['Excelente','g10'],['Muito Bom','g8'],['Bom','g7'],['Regular','g6'],['Insuficiente','g0']];
+  const cont=MEN.map(([m,c])=>[m,c,fin.filter(x=>x.r.mencao===m).length]);
+  const prov=Object.keys(EX).map(e=>{const v=rs.map(x=>x.r?.notas[e]).filter(n=>n!=null);return v.length?{e,m:v.reduce((s,n)=>s+n,0)/v.length}:null}).filter(Boolean);
+  const fraca=prov.filter(x=>x.e!=='mar').sort((x,y)=>x.m-y.m)[0];
+  const tn=(r,e)=>{const n=r?.notas[e];return n==null?'<td class="mut">–</td>':`<td class="tn t${gc(n).slice(1)}">${n}</td>`};
+  return `<div class="cab"><h2>Resultado</h2><div class="acts"><button class="sec" data-act="csv">Exportar planilha</button><button class="pri" data-act="print">Imprimir ata</button></div></div>
+  <div class="folha" style="padding:18px 16px">
+    <div class="placar">
+      <div><b>${fin.length}</b><span>com média final</span></div>
+      <div><b>${a.pessoas.length-aus-fin.length}</b><span>pendentes</span></div>
+      <div><b>${aus}</b><span>não realizaram</span></div>
+      <div><b>${suf}</b><span>suficientes</span></div>
+      <div><b>${fin.length-suf}</b><span>insuficientes</span></div>
+      <div><b>${media}</b><span>média geral</span></div>
+    </div>
+    ${fin.length?`<div class="barra-men">${cont.filter(c=>c[2]).map(([m,c,n])=>`<i class="${c}" style="flex:${n}" title="${m}: ${n}">${n}</i>`).join('')}</div>
+    <div class="leg">${cont.map(([m,c,n])=>`<span><i class="${c}"></i>${m} ${n}</span>`).join('')}</div>`:''}
+    ${prov.length?`<div class="provas">${prov.map(x=>`<span>${EX[x.e]} <b class="t${gc(Math.floor(x.m)).slice(1)}">${x.m.toFixed(1).replace('.',',')}</b></span>`).join('')}</div>`:''}
+    ${fraca?`<p style="margin:6px 0 0">Menor média da turma: <b>${EX[fraca.e]}</b>. Comece o plano de treino por ela.</p>`:''}
+  </div>
+  <div class="folha tab" style="margin-top:16px"><table>
+    <tr><th>Militar</th><th>Idade</th><th>Corrida</th><th>Abd</th><th>Flexão</th><th>Barra</th><th>Natação</th><th>Marcha</th><th>Média</th><th>Menção</th></tr>
+    ${rs.map(({p,q,r})=>`<tr><td>${esc(p.nome)||'–'}</td><td>${q.idade||'–'}</td>${['cor','abd','flx','bar','nat','mar'].map(e=>tn(r,e)).join('')}
+      <td class="tn">${r?.mf!=null?r.mf.toFixed(2).replace('.',','):'–'}</td>
+      <td>${p.situacao==='ausente'?'<span class="mut">Não realizou</span>':r?.mf!=null?`<span class="men ${MEN.find(m=>m[0]===r.mencao)[1]}">${r.mencao}</span>`:'<span class="mut">Pendente</span>'}</td></tr>`).join('')}
+  </table></div>
+  <details class="met"><summary>Como o cálculo é feito (NATAF – CBMMS10-N-02.017)</summary><ul>
+    <li>Notas pelo Anexo A (Tabelas I e II), por sexo e faixa etária. Resultado abaixo da última linha da tabela, ou prova marcada como "Não fez", vale 0.</li>
+    <li>Até 39 anos: cinco provas, média = soma ÷ 5 (art. 19). De 40 a 53 anos, quem optar por um só teste de membros superiores tem média = soma ÷ 4 (art. 20).</li>
+    <li>54 anos ou mais: marcha de 3000 m, nota pelo Anexo C (art. 21).</li>
+    <li>Menções (art. 4º): Excelente 10,00; Muito Bom 8,00 a 9,99; Bom 7,00 a 7,99; Regular 6,00 a 6,99; Insuficiente até 5,99.</li>
+  </ul></details>`;
+}
+
+function vDiag(a){
+  const rs=calcTodos(a).filter(x=>x.r?.mf!=null).sort((x,y)=>x.r.mf-y.r.mf);
+  const comNF=rs.filter(x=>exigidos(x.q).some(e=>x.q[e]===NF)).length, dez=rs.filter(x=>x.r.mf>=10).length;
+  return `<div class="cab"><div><h2>Diagnóstico</h2><p class="mut" style="margin:2px 0 0">Para cada militar, o caminho mais curto até a meta, do ponto mais fácil para o mais difícil.</p></div></div>
+  <div class="folha" style="padding:18px 16px"><div class="placar" style="margin:0">
+    <div><b>${rs.length-dez}</b><span>podem subir a média</span></div>
+    <div><b>${comNF}</b><span>perderam pontos por prova não feita</span></div>
+    <div><b>${dez}</b><span>já estão no 10 (manutenção)</span></div>
+  </div></div>
+  <div class="folha" style="margin-top:16px">${rs.map(x=>diagRow(x.p,a)).join('')||'<p class="vazio">Ninguém com média final ainda. Lance os resultados nas abas das provas.</p>'}</div>
+  <details class="met"><summary>Como o caminho é escolhido</summary><ul>
+    <li>A meta padrão é a próxima menção: 6, 7, 8 ou 10. Dá para trocar a meta de cada militar.</li>
+    <li>Ponto a ponto, o app escolhe a prova onde o próximo ponto exige a menor melhora, em % da marca atual.</li>
+    <li>1% a menos de tempo na corrida, natação ou marcha pesa 3 vezes mais que 1% a mais de repetições; na barra dinâmica, 1,5 vez.</li>
+    <li>Prova não feita vem primeiro: basta fazer a prova para recuperar os pontos.</li>
+  </ul></details>`;
+}
+function diagRow(p,a){
+  const q=comIdade(p,a), r=resultado(q), alvo=+p.alvo||metaPadrao(r.mf), c=caminho(q,alvo);
+  const f2=n=>n.toFixed(2).replace('.',','), dur=s=>s>=60?fmt(s):s+' s';
+  const marca=(e,m)=>TEMPO[e]?'até '+fmt(m):`${m}${e==='bar'&&q.barra==='iso'?' s':''} ou mais`;
+  const passo=s=>s.nf?`<li><b>${rotulo(s.e,q)}</b>, não fez. Fazer a prova: <span class="mk">${marca(s.e,s.marca)}</span> vale nota ${s.para}.</li>`
+    :`<li><b>${rotulo(s.e,q)}</b> de ${s.de} para ${s.para}: <span class="mk">${marca(s.e,s.marca)}</span> <span class="mut">(${TEMPO[s.e]?dur(s.atual-s.marca)+' mais rápido':'+'+(s.marca-s.atual)+(s.e==='bar'&&q.barra==='iso'?' s':' rep')})</span></li>`;
+  const ops=[6,7,8,9,10].map(v=>`<option value="${v}"${v===alvo?' selected':''}>${v}</option>`).join('');
+  const corpo=r.mf>=10?'<p class="mut" style="margin:0">Excelente em todas as provas. Plano de manutenção.</p>'
+    :!c.pontos?`<p class="mut" style="margin:0">Meta já atingida. Escolha uma meta maior.</p>`
+    :`<ol class="cam">${c.passos.map(passo).join('')}</ol><p class="mut" style="margin:4px 0 0">+${c.pontos} ${c.pontos>1?'pontos':'ponto'} na soma: média ${f2(c.nova)}, ${mencao(c.nova)}.</p>`;
+  return `<div class="lin diag" data-id="${p.id}">
+    <div class="who"><b>${esc(p.nome)||'Sem identificação'}</b><small>Média <b class="t${gc(Math.floor(r.mf)).slice(1)}" style="display:inline">${f2(r.mf)}</b>, ${r.mencao}</small>
+      ${r.mf<10?`<label class="chk" style="margin-top:6px">Meta <select data-k="alvo" data-r>${ops}</select></label>`:''}</div>
+    <div>${corpo}</div>
+  </div>`;
+}
+
+// próximo TAF (abril ou outubro) com pelo menos 8 semanas de preparação
+function proxTaf(ini){const y=+ini.slice(0,4);return [`${y}-04-01`,`${y}-10-01`,`${y+1}-04-01`,`${y+1}-10-01`].find(d=>diaUTC(d)-diaUTC(ini)>=56*864e5)}
+const FASE=['base','desenvolvimento','específico'];
+const rotSem=w=>w.tipo==='polimento'?'Polimento, semana antes do TAF':w.tipo==='alivio'?'Alívio e mini-reteste':`Carga, fase ${FASE[w.fase]}`;
+function vPlano(a){
+  const rs=calcTodos(a).filter(x=>x.r?.mf!=null).sort((x,y)=>x.r.mf-y.r.mf);
+  if(!rs.length) return `<div class="cab"><h2>Plano de treino</h2></div><p class="vazio">Ninguém com média final ainda. O plano sai do diagnóstico.</p>`;
+  if(!rs.some(x=>x.p.id===milPlano)) milPlano=rs[0].p.id;
+  return `<div class="cab"><div><h2>Plano de treino</h2><p class="mut" style="margin:2px 0 0">Sugestão gerada pelo diagnóstico. O instrutor revisa antes de entregar. Exige apto médico em dia.</p></div>
+    <div class="acts"><button class="pri" data-act="print-plano">Imprimir plano</button></div></div>
+  <div class="folha" style="padding:14px 16px"><div class="duas">
+    <label>Militar<select id="pl-mil">${rs.map(x=>`<option value="${x.p.id}"${x.p.id===milPlano?' selected':''}>${esc(x.p.nome)} (${x.r.mf.toFixed(2).replace('.',',')})</option>`).join('')}</select></label>
+    <label>Início do plano<input type="date" data-a="planoIni" value="${a.planoIni}"></label>
+    <label>Data do próximo TAF<input type="date" data-a="planoTaf" value="${a.planoTaf||''}"></label>
+  </div></div>
+  <div style="margin-top:16px">${planoRow(pessoa(milPlano),a)}</div>`;
+}
+function planoHTML(p,a,imprimir){
+  const q=comIdade(p,a), r=resultado(q), alvo=+p.alvo||metaPadrao(r.mf), dias=+p.dias||2;
+  const pl=a.planoIni&&a.planoTaf?plano(q,alvo,a.planoIni,a.planoTaf,dias):null;
+  const marca=(e,m)=>TEMPO[e]?fmt(m):`${m}${e==='bar'&&q.barra==='iso'?' s':' repetições'}`;
+  const foco=pl?.c.passos.length?`<ul class="foco">${pl.c.passos.map(s=>`<li><b>${rotulo(s.e,q)}</b>: ${s.nf?'fazer a prova':'de '+s.de+' para '+s.para}, ${TEMPO[s.e]?'até ':''}${marca(s.e,s.marca)}</li>`).join('')}</ul>`
+    :'<p style="margin:0">Excelente em todas as provas: plano de manutenção.</p>';
+  const rit=pl?.rit?`<p class="rit"><span>Leve <b>${fmt(pl.rit.leve)}</b>/km</span><span>Limiar <b>${fmt(pl.rit.limiar)}</b>/km</span><span>Intervalado <b>${fmt(pl.rit.interv)}</b>/km</span><span>Prova <b>${fmt(Math.round(pl.meta.cor/2.4))}</b>/km</span></p>`:'';
+  const h=hoje();
+  const sem=w=>`<details class="sem"${imprimir||(w.ini<=h&&h<=isoUTC(diaUTC(w.fim)+2*864e5))||(!pl.semanas.some(x=>x.ini<=h)&&w.n===1)?' open':''}>
+    <summary><b>Semana ${w.n}</b> <span class="mut">${br(w.ini).slice(0,5)} a ${br(w.fim).slice(0,5)}</span> <span class="tp ${w.tipo}">${rotSem(w)}</span></summary>
+    <table class="dias">${w.sessoes.map(s=>`<tr><th>${s.dia}<small>${s.principal?'principal':'extra'}</small></th><td>${s.itens.map(i=>`<div${i.foco?' class="f"':''}>${i.foco?'<b>Foco</b> ':''}${i.e?rotulo(i.e,q)+': ':''}${i.txt}</div>`).join('')}</td></tr>`).join('')}</table></details>`;
+  return `<div class="plano">
+    <div class="pl-cab"><div><h3>${esc(p.nome)}</h3><p class="mut" style="margin:0">Média ${r.mf.toFixed(2).replace('.',',')}, ${r.mencao}. Meta ${alvo}. TAF em ${br(a.planoTaf)}.</p></div>
+      ${imprimir?`<p style="margin:0">${dias} dias por semana</p>`:`<label>Dias por semana<select data-k="dias" data-r>${[2,3,4,5].map(n=>`<option value="${n}"${n===dias?' selected':''}>${n===2?'2 (terça e quinta)':n}</option>`).join('')}</select></label>`}</div>
+    <div class="duas" style="margin:14px 0"><div><h4>Onde ganhar pontos</h4>${foco}</div><div><h4>Ritmos de corrida</h4>${rit||'<p class="mut" style="margin:0">Sem corrida (marcha).</p>'}</div></div>
+    ${parqApto(saude(p.id).parq?.r)===false?'<p class="regra" style="border-left-color:var(--g0)"><b>PAR-Q com SIM.</b> Só começar o plano com liberação médica.</p>':parqApto(saude(p.id).parq?.r)==null?'<p class="regra" style="border-left-color:var(--g6)">PAR-Q ainda não respondido (aba Saúde).</p>':''}
+    <p class="regra">Faltou na terça ou na quinta? Faça no próximo dia livre da mesma semana, sem emendar dois treinos fortes. Faltou num dia extra? Siga o plano normalmente. Na semana de alívio, faça o mini-reteste e lance no app como reteste: o plano se recalcula com as marcas novas.</p>
+    ${!pl?.semanas.length?'<p class="vazio">Defina o início do plano e a data do próximo TAF (pelo menos 1 semana).</p>'
+      :imprimir?impresso(pl,sem):pl.semanas.map(sem).join('')}
+  </div>`;
+}
+// ponytail: no papel vai uma semana-modelo por tipo (com as semanas em que se aplica), não as 20-40 semanas inteiras.
+// Nas semanas de carga seguintes, a carga sobe ~3% por semana (o app mostra semana a semana).
+function impresso(pl,sem){
+  const g={}; for(const w of pl.semanas){const k=w.tipo==="carga"?w.tipo+w.fase:w.tipo;(g[k]=g[k]||{w,ns:[]}).ns.push(w.n)}
+  const faixas=ns=>ns.reduce((a,n)=>{const u=a[a.length-1];u&&u[1]===n-1?u[1]=n:a.push([n,n]);return a},[]).map(([i,f])=>i===f?i:`${i} a ${f}`).join(', ');
+  return Object.values(g).map(({w,ns})=>`<div class="modelo"><p><b>${rotSem(w)}</b>: ${ns.length>1?"semanas":"semana"} ${faixas(ns)}${w.tipo==='carga'?'. Nas semanas seguintes, aumente cerca de 1 repetição por série.':''}</p>${sem(w).replace(/<summary>[\s\S]*?<\/summary>/,'').replace(/^<details[^>]*>/,'<div class="sem">').replace(/<\/details>$/,'</div>')}</div>`).join('');
+}
+const planoRow=(p,a)=>`<div class="folha" data-id="${p.id}" style="padding:16px">${planoHTML(p,a)}</div>`;
+
+const PARQ=['O médico já disse que você tem problema cardíaco e só deve fazer exercício com supervisão médica?','Sente dor no peito quando faz exercício?','Sentiu dor no peito no último mês?','Já perdeu a consciência ou caiu por tontura?','Tem problema ósseo ou articular que pode piorar com exercício?','Algum médico já receitou remédio para pressão ou coração?','Sabe de algum outro motivo que impeça exercício sem supervisão médica?'];
+const n2=(v,d=1)=>v==null||v===''||isNaN(v)?'–':(+v).toFixed(d).replace('.',',');
+// %G e IMC da medida: Pollock calcula pelas dobras; bioimpedância usa o valor do aparelho
+// Perimetria (cm): parâmetros nas linhas e as datas nas colunas, como na ficha de avaliação
+const PERIM=[['torax','Tórax'],['ombro','Ombro'],['cintura','Cintura'],['abdomen','Abdômen'],['quadril','Quadril'],
+  ['bracoCD','Braço contraído D'],['bracoCE','Braço contraído E'],['bracoRD','Braço relaxado D'],['bracoRE','Braço relaxado E'],
+  ['antebD','Antebraço D'],['antebE','Antebraço E'],['coxaD','Coxa medial D'],['coxaE','Coxa medial E'],['pantD','Panturrilha D'],['pantE','Panturrilha E']];
+function perimHTML(p,s){
+  const ps=[...(s.perim||[])].sort((x,y)=>x.data<y.data?1:-1).slice(0,3).reverse(); // até 3 últimas, da mais antiga para a mais nova
+  const usados=PERIM.filter(([k])=>ps.some(m=>m[k]!==''&&m[k]!=null)), u=ps[ps.length-1], a0=ps[ps.length-2];
+  const rcq=m=>+m.cintura>0&&+m.quadril>0?(m.cintura/m.quadril).toFixed(2).replace('.',','):'–';
+  const dif=k=>u&&a0&&u[k]!==''&&a0[k]!==''&&u[k]!=null&&a0[k]!=null?(x=>`<span class="${x>0?'t8':x<0?'t6':'mut'}">${x>0?'+':''}${n2(x)}</span>`)(+u[k]-+a0[k]):'';
+  return `<details class="sd-bl"${ps.length?' open':''}><summary><b>Perimetria</b> <span class="mut">${ps.length?s.perim.length+(s.perim.length>1?' medições':' medição')+', última em '+br(u.data):'nenhuma medição'}</span></summary>
+    ${ps.length?`<div class="tab"><table class="sd-t pm"><tr><th>cm</th>${ps.map(m=>`<th>${br(m.data).slice(0,6)+br(m.data).slice(8)}<button class="rm" data-act="rm-perim" data-mid="${m.id}" aria-label="Remover perimetria de ${br(m.data)}">×</button></th>`).join('')}${a0?'<th>Diferença</th>':''}</tr>
+      ${usados.map(([k,l])=>`<tr><td>${l}</td>${ps.map(m=>`<td>${n2(m[k])}</td>`).join('')}${a0?`<td>${dif(k)}</td>`:''}</tr>`).join('')}
+      <tr><td>Relação cintura/quadril</td>${ps.map(m=>`<td>${rcq(m)}</td>`).join('')}${a0?'<td></td>':''}</tr></table></div>`:''}
+    <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--g7);padding:8px 0;min-height:40px">Nova perimetria</summary>
+      <div class="sd-f" style="margin-top:6px"><label>Data<input type="date" data-pm="data" value="${hoje()}"></label>
+      ${PERIM.map(([k,l])=>`<label>${l}<input data-pm="${k}" inputmode="decimal"></label>`).join('')}</div>
+      <button class="pri" data-act="add-perim" style="margin-top:12px">Salvar perimetria</button></details>
+  </details>`;
+}
+function vSaude(a){
+  if(!a.pessoas.length) return `<div class="cab"><h2>Saúde</h2></div><p class="vazio">Cadastre o efetivo primeiro.</p>`;
+  if(!a.pessoas.some(p=>p.id===milPlano)) milPlano=a.pessoas[0].id;
+  const p=pessoa(milPlano);
+  const aviso=avisoImport; avisoImport='';
+  return `<div class="cab"><div><h2>Saúde e composição corporal</h2><p class="mut" style="margin:2px 0 0">PAR-Q antes de entregar o plano de treino, e as medidas ao longo do tempo. Dados de saúde: ficam só neste aparelho e no backup.</p></div>
+    <div class="acts"><button class="pri" data-act="imp-bio">Importar bioimpedância (PDF)</button><input type="file" id="bio-file" accept=".pdf,application/pdf" multiple hidden></div></div>
+  ${aviso}
+  <div class="folha" style="padding:14px 16px"><label>Militar<select id="pl-mil">${a.pessoas.map(x=>{const ap=parqApto(saude(x.id).parq?.r);return `<option value="${x.id}"${x.id===milPlano?' selected':''}>${esc(x.nome)||'Sem identificação'}${ap===false?' (PAR-Q: liberação médica)':ap==null?' (sem PAR-Q)':''}</option>`}).join('')}</select></label></div>
+  <div style="margin-top:16px">${saudeRow(p,a)}</div>`;
+}
+function saudeRow(p,a){
+  const s=saude(p.id), r=s.parq?.r||[], ap=parqApto(r);
+  const ms=[...s.medidas].sort((x,y)=>x.data<y.data?1:-1);
+  const st=ap==null?'<span class="men g6">PAR-Q incompleto</span>':ap?'<span class="men g8">PAR-Q: liberado para treinar</span>':'<span class="men g0">PAR-Q com SIM: precisa de liberação médica</span>';
+  const linha=m=>{const c=medCalc(m,p);return `<tr><td>${br(m.data)}<small class="mut" style="display:block">${m.metodo==='pollock'?'Pollock 7 dobras':'Bioimpedância'}</small></td><td><b>${n2(c.gc,2)}</b></td><td>${n2(m.peso)}</td><td>${n2(c.imc,2)}</td><td>${n2(m.mlg)}</td><td>${n2(m.mme)}</td><td>${n2(m.cintura)}</td><td>${n2(m.abdomen)}</td><td>${m.pas?m.pas+'/'+m.pad:'–'}</td><td>${m.fc||'–'}</td><td><button class="rm" data-act="rm-medida" data-mid="${m.id}" aria-label="Remover medida de ${br(m.data)}">Remover</button></td></tr>`};
+  // evolução: só compara medidas do mesmo método (bioimpedância e dobras dão %G muito diferentes)
+  const ult=ms[0], ant=ult&&ms.find(m=>m.data<ult.data&&m.metodo===ult.metodo);
+  const comImc=ms.find(m=>medCalc(m,p).imc!=null), imcA=comImc&&medCalc(comImc,p).imc;
+  let evo='';
+  if(ult&&ant){const c1=medCalc(ult,p),c0=medCalc(ant,p),d=(x,y,u,dd=1)=>x!=null&&y!=null&&x!==''&&y!==''?`${+x-+y>0?'+':''}${n2(+x-+y,dd)} ${u}`:null;
+    evo=[d(ult.peso,ant.peso,'kg'),d(c1.gc,c0.gc,'pontos de gordura',2),d(ult.mme,ant.mme,'kg de músculo esquelético',2),d(ult.cintura,ant.cintura,'cm de cintura')].filter(Boolean).join(', ');
+    evo=evo&&`<p style="margin:10px 0 0">Desde ${br(ant.data)} (mesmo método): ${evo}.</p>`}
+  const f=(k,lab,ph='')=>`<label>${lab}<input data-m="${k}" inputmode="decimal" placeholder="${ph}"></label>`;
+  return `<div class="folha" data-id="${p.id}" style="padding:16px">
+    <div class="pl-cab"><div><h3 class="sd-h">${esc(p.nome)}</h3><p class="mut" style="margin:0">${p.sexo==='F'?'Feminino':p.sexo==='M'?'Masculino':''}${p.nasc?', '+idadeEm(p.nasc,hoje())+' anos':''}</p></div>${st}</div>
+    <details class="sd-bl"${ap==null?' open':''}><summary><b>Questionário PAR-Q</b> <span class="mut">${s.parq?.data?'respondido em '+br(s.parq.data):'não respondido'}</span></summary>
+      <label style="max-width:200px;margin:6px 0 10px">Data<input type="date" data-s="parqData" value="${s.parq?.data||''}"></label>
+      <ol class="parq">${PARQ.map((q,i)=>`<li><span>${q}</span><span class="sn"><label><input type="radio" name="parq${i}" data-q="${i}" value="1"${r[i]===true?' checked':''}> Sim</label><label><input type="radio" name="parq${i}" data-q="${i}" value="0"${r[i]===false?' checked':''}> Não</label></span></li>`).join('')}</ol>
+      <p class="mut" style="margin:6px 0 0">Algum SIM: o militar apresenta liberação médica antes de começar o plano.</p></details>
+    <div class="sd-bl"><h4 style="margin:14px 0 8px">Medidas</h4>
+      ${ms.length?`<div class="tab"><table class="sd-t"><tr><th>Data e método</th><th>% gordura</th><th>Peso kg</th><th>IMC</th><th>Massa magra</th><th>Músc. esq.</th><th>Cintura</th><th>Abdômen</th><th>PA</th><th>FC</th><th></th></tr>${ms.map(linha).join('')}</table></div>
+        ${imcA?`<p style="margin:10px 0 0">IMC de ${br(comImc.data)}: <b>${n2(imcA,2)}</b>, ${classImc(imcA)}.</p>`:''}${evo}`:'<p class="mut">Nenhuma medida ainda.</p>'}
+    </div>
+    ${perimHTML(p,s)}
+    <details class="sd-bl"><summary><b>Adicionar medida</b></summary>
+      <div class="campos sd-f">
+        <label>Data<input type="date" data-m="data" value="${hoje()}"></label>
+        <label>Método<select data-m="metodo"><option value="bio">Bioimpedância</option><option value="pollock">Pollock 7 dobras</option></select></label>
+        ${f('peso','Peso (kg)')}${f('altura','Altura (cm)')}${f('cintura','Cintura (cm)')}${f('abdomen','Abdômen (cm)')}${f('quadril','Quadril (cm)')}
+        ${f('pas','PA sistólica')}${f('pad','PA diastólica')}${f('fc','FC repouso (bpm)')}
+      </div>
+      <p class="mut" style="margin:10px 0 6px">Bioimpedância: valores do relatório do aparelho.</p>
+      <div class="campos sd-f">${f('gc','% gordura')}${f('mlg','Massa magra (kg)')}${f('mme','Músculo esquelético (kg)')}</div>
+      <p class="mut" style="margin:10px 0 6px">Pollock 7 dobras (mm): o app calcula o % de gordura.</p>
+      <div class="campos sd-f">${f('d_sub','Subescapular')}${f('d_tri','Tricipital')}${f('d_pei','Peitoral')}${f('d_axi','Axilar média')}${f('d_abd','Abdominal')}${f('d_supra','Supra-ilíaca')}${f('d_coxa','Coxa')}</div>
+      <button class="pri" data-act="add-medida" style="margin-top:12px">Salvar medida</button>
+    </details>
+  </div>`;
+}
+
+// ── Relatório (Bloco 6)
+const relTodos=a=>calcTodos(a).filter(x=>x.p.situacao!=='ausente').map(x=>({...x,ach:achados(x.q,x.r,saude(x.p.id),hoje())}));
+const NIV={3:['Alerta','g0'],2:['Atenção','g6'],1:['Informação','g7']};
+const selo=n=>`<span class="men ${NIV[n][1]}">${NIV[n][0]}</span>`;
+// sugestão de treino coletivo para a prova mais fraca da unidade
+const COLETIVO={cor:'corrida intervalada em grupo na terça (6×400 m no ritmo de cada um)',nat:'aula de técnica de nado na UFMS uma vez por semana',
+  abd:'circuito de abdominal no fim de cada treino de quinta',flx:'circuito de flexão no fim de cada treino de quinta',bar:'estação de barra com negativas e isometria em todo treino',mar:'caminhada em grupo no ritmo da prova'};
+function relUnidade(a,imprimir){
+  const rs=relTodos(a), fin=rs.filter(x=>x.r?.mf!=null), f2=n=>n.toFixed(2).replace('.',',');
+  const media=fin.length?fin.reduce((s,x)=>s+x.r.mf,0)/fin.length:null;
+  const prov=Object.keys(EX_NOME).map(e=>{const v=fin.map(x=>x.r.notas[e]).filter(n=>n!=null);return v.length?{e,m:v.reduce((s,n)=>s+n,0)/v.length,n:v.length}:null}).filter(x=>x&&x.e!=='mar').sort((x,y)=>x.m-y.m);
+  const nomes=l=>l.length?l.map(x=>esc(x.p.nome)).join(', '):'ninguém';
+  const alerta=rs.filter(x=>x.ach.some(c=>c.nivel===3&&c.area==='Saúde')), risco=fin.filter(x=>x.r.mf<7||x.ach.some(c=>c.area==='TAF'));
+  const comp=rs.filter(x=>x.ach.some(c=>c.area==='Composição'&&c.nivel>=2&&/Gordura/.test(c.texto)));
+  const parq=rs.filter(x=>parqApto(saude(x.p.id).parq?.r)==null), semMed=rs.filter(x=>!saude(x.p.id).medidas.length);
+  const pri=[
+    alerta.length&&`<li><b>Saúde primeiro.</b> ${alerta.length} com alerta (PAR-Q, pressão ou cintura): ${nomes(alerta)}. Encaminhar ao médico antes de treino intenso.</li>`,
+    risco.length&&`<li><b>Risco no TAF.</b> ${risco.length} com média abaixo de 7 ou prova abaixo de 6/não feita: ${nomes(risco)}. Acompanhar o plano de perto e fazer o mini-reteste.</li>`,
+    prov[0]&&`<li><b>Prova mais fraca da unidade: ${EX_NOME[prov[0].e]}</b> (média ${f2(prov[0].m)}). Sugestão de treino coletivo: ${COLETIVO[prov[0].e]}.</li>`,
+    comp.length&&`<li><b>Composição corporal.</b> ${comp.length} acima da faixa recomendada de gordura: ${nomes(comp)}. Orientar alimentação (nutricionista) e manter treino de força.</li>`,
+    (parq.length||semMed.length)&&`<li><b>Dados que faltam.</b> PAR-Q pendente: ${parq.length}. Sem bioimpedância: ${semMed.length}.</li>`].filter(Boolean);
+  const pior=x=>x.ach[0]?.nivel||0;
+  return `<div class="rel">
+    ${imprimir?`<h2>Relatório da unidade – ${esc(a.titulo)}</h2><p>Gerado em ${br(hoje())}. Uso da Educação Física (contém dados de saúde).</p>`:''}
+    <div class="placar">
+      <div><b>${fin.length}</b><span>com média no TAF</span></div>
+      <div><b>${media!=null?f2(media):'–'}</b><span>média da unidade</span></div>
+      <div><b>${risco.length}</b><span>com risco no TAF</span></div>
+      <div><b>${alerta.length}</b><span>com alerta de saúde</span></div>
+      <div><b>${parq.length}</b><span>PAR-Q pendente</span></div>
+    </div>
+    <h3>Prioridades da Educação Física</h3><ol class="pri">${pri.join('')||'<li>Nenhuma pendência. Manter os planos e o mini-reteste.</li>'}</ol>
+    ${prov.length?`<h3>Média por prova</h3><div class="provas">${prov.map(x=>`<span>${EX_NOME[x.e]} <b class="t${gc(Math.floor(x.m)).slice(1)}">${x.m.toFixed(1).replace('.',',')}</b></span>`).join('')}</div>`:''}
+    <h3>Militares, do mais urgente ao menos urgente</h3>
+    <div class="tab"><table><tr><th>Militar</th><th>Média TAF</th><th>Situação</th><th>Primeira ação</th></tr>
+    ${[...rs].sort((x,y)=>pior(y)-pior(x)||(x.r?.mf??99)-(y.r?.mf??99)).map(x=>`<tr><td>${esc(x.p.nome)}</td><td class="tn">${x.r?.mf!=null?f2(x.r.mf):'–'}</td><td>${x.ach[0]?selo(x.ach[0].nivel):'<span class="men g8">Em dia</span>'}</td><td style="text-align:left;white-space:normal">${x.ach[0]?esc(x.ach[0].texto):'Seguir o plano de treino.'}</td></tr>`).join('')}</table></div>
+  </div>`;
+}
+function relIndividual(p,a,imprimir){
+  const q=comIdade(p,a), r=p.situacao==='ausente'?null:resultado(q), s=saude(p.id), ach=achados(q,r,s,hoje());
+  const alvo=r?.mf!=null?(+p.alvo||metaPadrao(r.mf)):null, c=alvo?caminho(q,alvo):null;
+  const marca=(e,m)=>TEMPO[e]?'até '+fmt(m):`${m}${e==='bar'&&q.barra==='iso'?' s':' repetições'} ou mais`;
+  const metas=[...(c?.passos||[]).map(x=>`${rotulo(x.e,q)}: ${marca(x.e,x.marca)} (nota ${x.para})`),
+    ...ach.filter(x=>/Meta até/.test(x.texto)).map(x=>x.texto.split('. ').slice(1).join('. ').replace(/\.$/,''))];
+  const ms=[...s.medidas].sort((x,y)=>x.data<y.data?1:-1).slice(0,2);
+  return `<div class="rel">
+    <h3 class="sd-h">${esc(p.nome)}</h3>
+    <p class="mut" style="margin:0 0 10px">${r?.mf!=null?`TAF: média ${r.mf.toFixed(2).replace('.',',')}, ${r.mencao}. `:''}${a.planoTaf?`Próximo TAF: ${br(a.planoTaf)}.`:''}</p>
+    <h4>O que olhar primeiro</h4>
+    ${ach.length?`<ul class="ach">${ach.map(x=>`<li>${selo(x.nivel)} <span>${esc(x.texto)}</span> <small class="mut">Fonte: ${x.fonte}</small></li>`).join('')}</ul>`:'<p>Sem alertas. Siga o plano de treino.</p>'}
+    <h4>Metas até o próximo TAF</h4>
+    ${metas.length?`<ul>${metas.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:'<p>Manter: excelente em todas as provas.</p>'}
+    ${ms.length?`<h4>Composição corporal</h4><div class="tab"><table><tr><th>Data</th><th>% gordura</th><th>Peso</th><th>Músculo esq.</th><th>Cintura</th></tr>${ms.map(m=>{const k=medCalc(m,p);return `<tr><td>${br(m.data)}</td><td>${n2(k.gc,2)}</td><td>${n2(m.peso)}</td><td>${n2(m.mme)}</td><td>${n2(m.cintura)}</td></tr>`}).join('')}</table></div>`:''}
+    <h4>Treino</h4><p style="margin:0">${r?.mf!=null?`Plano de ${+p.dias||2} dias por semana na aba Plano, com foco em ${c?.passos.length?c.passos.map(x=>EX_NOME[x.e].toLowerCase()).join(', '):'manutenção'}.`:'Sem resultado no TAF para gerar o plano.'}</p>
+    <p class="mut" style="margin-top:14px;font-size:13px">Sugestões geradas por regras com fonte indicada. O instrutor de Educação Física revisa antes de entregar; não substitui avaliação médica.</p>
+  </div>`;
+}
+function vRel(a){
+  if(!a.pessoas.length) return `<div class="cab"><h2>Relatório</h2></div><p class="vazio">Cadastre o efetivo primeiro.</p>`;
+  if(!a.pessoas.some(p=>p.id===milPlano)) milPlano=a.pessoas[0].id;
+  return `<div class="cab"><div><h2>Relatório</h2><p class="mut" style="margin:2px 0 0">TAF, treino e saúde juntos, com sugestões e a fonte de cada uma.</p></div>
+    <div class="acts"><button class="pri" data-act="print-rel">Imprimir</button></div></div>
+  <div class="seg" role="tablist"><button data-act="rel-u" aria-selected="${relModo==='unidade'}">Unidade</button><button data-act="rel-i" aria-selected="${relModo==='ind'}">Individual</button></div>
+  ${relModo==='ind'?`<div class="folha" style="padding:14px 16px;margin-bottom:16px"><label>Militar<select id="pl-mil">${a.pessoas.map(x=>`<option value="${x.id}"${x.id===milPlano?' selected':''}>${esc(x.nome)||'Sem identificação'}</option>`).join('')}</select></label></div>
+    <div class="folha" style="padding:16px">${relIndividual(pessoa(milPlano),a)}</div>`
+  :`<div class="folha" style="padding:16px">${relUnidade(a)}</div>`}`;
+}
+
+// ── ações
+function novaAv(pessoas=[]){
+  const ant=av();
+  const a={id:uid(),titulo:'TAF '+br(hoje()),ch1i:hoje(),ch1f:'',ch2i:'',ch2f:'',
+    locCor:ant?.locCor||'Parque Ayrton Senna',locSolo:ant?.locSolo||'ABM',locNat:ant?.locNat||'UFMS',comissao:ant?.comissao||'',obs:'',pessoas};
+  db.avaliacoes.push(a);db.atual=a.id;aba=pessoas.length?'efetivo':'dados';save();render();
+}
+const ACOES={
+  nova:()=>novaAv(),
+  // mesmo id = mesmo militar entre TAFs
+  reteste:()=>av()&&novaAv(av().pessoas.map(({id,nome,matricula,sexo,nasc,idade,opcao,barra})=>({id,nome,matricula,sexo,nasc,idade,opcao,barra}))),
+  excluir:()=>{const a=av();if(!a||!confirm(`Excluir "${a.titulo}" e todos os resultados? Não há como desfazer.`))return;db.avaliacoes=db.avaliacoes.filter(x=>x!==a);db.atual=db.avaliacoes[0]?.id||null;save();render()},
+  add:()=>{const p={id:uid(),nome:'',sexo:'',nasc:''};av().pessoas.push(p);save();renderAbas();renderView();document.querySelector(`[data-id="${p.id}"] input`)?.focus()},
+  rm:e=>{const id=e.target.closest('[data-id]').dataset.id,p=pessoa(id);if(!confirm(`Remover ${p.nome||'este militar'}?`))return;av().pessoas=av().pessoas.filter(x=>x!==p);save();renderAbas();renderView()},
+  imp:()=>{$('#imp-txt').value='';$('#imp-file').value='';$('#dlg').showModal()},
+  csv:exportarCSV, print:imprimir,
+  'imp-bio':()=>$('#bio-file').click(),
+  'rel-u':()=>{relModo='unidade';renderView()}, 'rel-i':()=>{relModo='ind';renderView()},
+  'print-rel':()=>{const a=av();$('#ata').innerHTML=relModo==='ind'?relIndividual(pessoa(milPlano),a,true):relUnidade(a,true);print()},
+  'add-medida':e=>{
+    const box=e.target.closest('[data-id]'),m={id:uid()},v=k=>box.querySelector(`[data-m="${k}"]`).value.trim().replace(',','.');
+    for(const el of box.querySelectorAll('[data-m]')){const k=el.dataset.m;if(k.startsWith('d_'))continue;m[k]=['data','metodo'].includes(k)?el.value:v(k)}
+    if(m.metodo==='pollock') m.dobras=Object.fromEntries(DOBRAS.map(k=>[k,v('d_'+k)]));
+    const num=Object.entries(m).filter(([k])=>!['id','data','metodo','dobras'].includes(k)).map(([,x])=>x).filter(x=>x!=='');
+    if(!m.data) return alert('Informe a data da medida.');
+    if(num.some(x=>isNaN(x)||+x<0)) return alert('Há um valor que não é número. Use vírgula ou ponto para decimais.');
+    if(m.metodo==='pollock'&&pollock7(m.dobras,idadeEm(pessoa(box.dataset.id).nasc,m.data),pessoa(box.dataset.id).sexo)==null) return alert('Pollock 7 dobras: preencha as 7 dobras e confira a data de nascimento no Efetivo.');
+    if(!num.length&&m.metodo!=='pollock') return alert('Preencha pelo menos uma medida.');
+    saude(box.dataset.id).medidas.push(m); save(); renderAbas(); redesenha(box);
+  },
+  'add-perim':e=>{
+    const box=e.target.closest('[data-id]'),m={id:uid()};
+    for(const el of box.querySelectorAll('[data-pm]')) m[el.dataset.pm]=el.dataset.pm==='data'?el.value:el.value.trim().replace(',','.');
+    const v=PERIM.map(([k])=>m[k]).filter(x=>x!=='');
+    if(!m.data) return alert('Informe a data da perimetria.');
+    if(!v.length) return alert('Preencha pelo menos uma medida.');
+    if(v.some(x=>isNaN(x)||+x<=0||+x>250)) return alert('Há um valor fora do esperado (em cm, entre 1 e 250). Use vírgula ou ponto para decimais.');
+    const s=saude(box.dataset.id); s.perim=(s.perim||[]).filter(x=>x.data!==m.data); s.perim.push(m); // mesma data: substitui
+    save(); redesenha(box);
+  },
+  'rm-perim':e=>{const box=e.target.closest('[data-id]'),s=saude(box.dataset.id),id=e.target.dataset.mid;if(!confirm('Remover esta perimetria?'))return;s.perim=s.perim.filter(m=>m.id!==id);save();redesenha(box)},
+  'rm-medida':e=>{const box=e.target.closest('[data-id]'),s=saude(box.dataset.id),id=e.target.dataset.mid;if(!confirm('Remover esta medida?'))return;s.medidas=s.medidas.filter(m=>m.id!==id);save();redesenha(box)},
+  'print-plano':()=>{$('#ata').innerHTML=planoHTML(pessoa(milPlano),av(),true);print()},
+  'bk-out':()=>baixar('backup-taf-'+hoje()+'.json',JSON.stringify(db,null,1),'application/json'),
+  'bk-in':()=>$('#bk-file').click(),
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]'); if(b){b.closest('details')?.removeAttribute('open');ACOES[b.dataset.act]?.(e);return}
+  const t=e.target.closest('[data-aba]'); if(t){aba=t.dataset.aba;renderAbas();renderView();return}
+  const nf=e.target.closest('[data-nf]');
+  if(nf){const row=nf.closest('[data-id]'),p=pessoa(row.dataset.id),k=nf.dataset.nf;p[k]=p[k]===NF?'':NF;save();redesenha(row)}
+});
+$('#sel').onchange=e=>{db.atual=e.target.value;save();render()};
+
+const view=$('#view');
+view.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.a){const a=av();a[t.dataset.a]=t.value;save();if(t.dataset.a==='titulo')$('#sel').selectedOptions[0].text=t.value||'Sem título';return}
+  if(t.dataset.pend!==undefined){soPend=t.checked;renderView();return}
+  const k=t.dataset.k; if(!k||t.dataset.r!==undefined) return;
+  const row=t.closest('[data-id]'),p=pessoa(row.dataset.id); p[k]=t.value; save();
+  const cel=t.closest('.cel'); if(!cel) {if(k==='nome'){renderAbas();const b=row.querySelector('summary b');if(b)b.textContent=t.value||'Novo militar'}return}
+  // atualiza só a nota e a dica, sem perder o foco do campo
+  const a=av(),q=comIdade(p,a),n=nota(k,q[k],q),inval=q[k]&&valor(k,q[k])==null;
+  const box=cel.querySelector('.nota'); box.className='nota '+(inval?'':gc(n)); box.textContent=inval||n==null?'':n;
+  const d=cel.querySelector('.dica'); d.classList.toggle('erro',!!inval); d.lastChild.textContent=' '+(inval?'Formato não reconhecido':meta(k,q));
+  const t2=ABAS.find(x=>x.id===aba); view.querySelector('.prog').innerHTML=prog(a,t2); renderAbas();
+});
+view.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='pl-mil'){milPlano=t.value;renderView();return}
+  if(t.id==='bio-file'){ // vários PDFs de uma vez; mostra o andamento no botão
+    const b=$('[data-act="imp-bio"]'); b.disabled=true; b.textContent='Lendo os PDFs...';
+    importarBio([...t.files]).then(()=>{renderAbas();renderView()}); return}
+  if(t.dataset.q!=null||t.dataset.s==='parqData'){ // PAR-Q
+    const row=t.closest('[data-id]'),s=saude(row.dataset.id); s.parq=s.parq||{data:hoje(),r:[]};
+    if(t.dataset.s) s.parq.data=t.value; else s.parq.r[+t.dataset.q]=t.value==='1';
+    save(); if(t.dataset.q!=null){redesenha(row);document.querySelector(`[data-id="${row.dataset.id}"] details.sd-bl`).open=true} return}
+  if(t.dataset.r===undefined) return;
+  const row=t.closest('[data-id]'),p=pessoa(row.dataset.id); p[t.dataset.k]=t.value; save();
+  // data dispara "change" a cada dígito do ano: só atualiza a idade, sem redesenhar (senão perde o foco)
+  if(t.type==='date'){row.querySelector('.idade b').textContent=comIdade(p,av()).idade||'–';return}
+  redesenha(row);
+});
+view.addEventListener('focusout',e=>{
+  const t=e.target;
+  // datas do plano: recalcula só ao sair do campo (o "change" dispara a cada dígito do ano)
+  if(t.dataset.a==='planoIni'||t.dataset.a==='planoTaf'){renderAbas();renderView();return} if(t.type!=='date'||t.dataset.r===undefined) return;
+  const row=t.closest('[data-id]'),i=comIdade(pessoa(row.dataset.id),av()).idade;
+  if((i>=40&&i<54)!==!!row.querySelector('[data-k="opcao"]')) redesenha(row);
+});
+view.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||!e.target.closest('.cel')) return; e.preventDefault();
+  const all=[...view.querySelectorAll(`.cel input[data-k="${e.target.dataset.k}"]:not(:disabled)`)];
+  all[all.indexOf(e.target)+1]?.focus();
+});
+function redesenha(row){
+  const a=av(),p=pessoa(row.dataset.id),t=ABAS.find(x=>x.id===aba),tmp=document.createElement('div');
+  tmp.innerHTML=aba==='efetivo'?efRow(p,a):aba==='diag'?diagRow(p,a):aba==='plano'?planoRow(p,a):aba==='saude'?saudeRow(p,a):linha(p,a,t);
+  const novo=tmp.firstElementChild; if(row.open) novo.open=true; row.replaceWith(novo);
+  if(t.ex) view.querySelector('.prog').innerHTML=prog(a,t);
+  renderAbas();
+}
+
+// ── importação
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+function isoData(v){
+  const g=String(v).match(/\d+/g); if(!g||g.length<3) return '';
+  let [d,m,y]=g[0].length===4?[g[2],g[1],g[0]]:g; if(y.length===2) y=(+y>30?'19':'20')+y;
+  return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+function importar(txt){
+  const L=txt.split(/\r?\n/).filter(l=>l.trim()); if(!L.length) return 0;
+  const sep=L[0].includes('\t')?'\t':L[0].includes(';')?';':',';
+  const cab=L[0].split(sep).map(norm), temCab=cab.some(c=>/nome|ident|sexo|idade|nasc/.test(c));
+  const map=temCab?cab.map(c=>/sexo/.test(c)?'sexo':/nasc/.test(c)?'nasc':/idade/.test(c)?'idade':/chamada/.test(c)?'chamada':/corr/.test(c)?'cor':/abd/.test(c)?'abd':/flex/.test(c)?'flx':/tipo/.test(c)?'barra':/barra/.test(c)?'bar':/nata/.test(c)?'nat':/marc/.test(c)?'mar':/opc/.test(c)?'opcao':/nome|ident|milit|posto/.test(c)?'nome':null):['nome','sexo','nasc'];
+  const a=av(); let n=0;
+  for(const linha of L.slice(temCab?1:0)){
+    const p={id:uid(),nome:'',sexo:'',nasc:''};
+    linha.split(sep).forEach((v,i)=>{
+      const k=map[i]; v=v.trim().replace(/^"|"$/g,''); if(!k||!v) return;
+      if(k==='sexo') p.sexo=/^f/i.test(v)?'F':/^m/i.test(v)?'M':'';
+      else if(k==='nasc') p.nasc=isoData(v);
+      else if(k==='idade') p.idade=parseInt(v)||'';
+      else if(k==='chamada') p.chamada=/2/.test(v)?'2':'';
+      else if(k==='barra') p.barra=/iso/i.test(v)?'iso':'';
+      else if(k==='opcao') p.opcao=/flex/i.test(v)?'flx':/barra/i.test(v)?'bar':'';
+      else if(k!=='nome'&&/^n[aã]o fez$|^nf$/i.test(v)) p[k]=NF;
+      else p[k]=v;
+    });
+    if(p.nome||p.nasc){a.pessoas.push(p);n++}
+  }
+  save(); aba='efetivo'; render(); return n;
+}
+$('#imp-file').onchange=async e=>{const f=e.target.files[0];if(f)$('#imp-txt').value=await f.text()};
+$('#dlg').onclose=()=>{if($('#dlg').returnValue==='ok'){const n=importar($('#imp-txt').value);alert(n+' militar(es) importado(s).')}};
+
+// ── saídas
+function baixar(nome,conteudo,tipo){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([conteudo],{type:tipo}));l.download=nome;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),1000)}
+const arq=a=>(a.titulo||'taf').replace(/[^\w-]+/g,'_');
+const bruto=v=>v===NF?'Não fez':v??'';
+function exportarCSV(){
+  const a=av(), q=v=>{v=String(v??'');return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const L=[['Militar','Sexo','Nascimento','Idade','Chamada','Opção MS','Corrida','Nota','Abdominal','Nota','Flexão','Nota','Tipo barra','Barra','Nota','Natação','Nota','Marcha','Nota','Média final','Menção','Situação']];
+  for(const {p,q:x,r} of calcTodos(a)){
+    const c=e=>[bruto(p[e]),r?.notas[e]??''];
+    L.push([p.nome,p.sexo,br(p.nasc),x.idade,p.chamada==='2'?'2ª':'1ª',p.opcao==='flx'?'Só flexão':p.opcao==='bar'?'Só barra':'',...c('cor'),...c('abd'),...c('flx'),p.barra==='iso'?'Isométrica':'Dinâmica',...c('bar'),...c('nat'),...c('mar'),
+      r?.mf!=null?r.mf.toFixed(2).replace('.',','):'',r?.mencao??'',p.situacao==='ausente'?'Não realizou: '+(p.just||''):r?.mf==null?'Pendente':r.mf>=6?'Suficiente':'Insuficiente']);
+  }
+  baixar(arq(a)+'.csv','﻿'+L.map(l=>l.map(q).join(';')).join('\r\n'),'text/csv');
+}
+function imprimir(){
+  const a=av(), rs=calcTodos(a), fin=rs.filter(x=>x.r?.mf!=null);
+  const lista=arr=>arr.length?'<ol>'+arr.join('')+'</ol>':'<p>Nenhum.</p>';
+  $('#ata').innerHTML=`<h2>Ata de Resultado – Teste de Avaliação Física</h2>
+    <p><b>${esc(a.titulo)}</b><br>${esc(chamadas(a))}<br>Corrida/marcha: ${esc(a.locCor)}; abdominal, flexão e barra: ${esc(a.locSolo)}; natação: ${esc(a.locNat)}</p>
+    <table><tr><th>Nº</th><th>Militar</th><th>Sexo</th><th>Idade</th><th>Cham.</th><th>Corrida</th><th>Abd</th><th>Flexão</th><th>Barra</th><th>Natação</th><th>Marcha</th><th>Média</th><th>Menção</th></tr>
+    ${rs.map(({p,q,r},i)=>`<tr><td>${i+1}</td><td>${esc(p.nome)}</td><td>${p.sexo||''}</td><td>${q.idade||''}</td><td>${p.chamada==='2'?'2ª':'1ª'}</td>${['cor','abd','flx','bar','nat','mar'].map(e=>`<td>${r?.notas[e]??'–'}</td>`).join('')}<td>${r?.mf!=null?r.mf.toFixed(2).replace('.',','):'–'}</td><td>${p.situacao==='ausente'?'Não realizou':r?.mencao??'Pendente'}</td></tr>`).join('')}</table>
+    <h3>Suficientes</h3>${lista(fin.filter(x=>x.r.mf>=6).map(x=>`<li>${esc(x.p.nome)} – ${x.r.mencao} (${x.r.mf.toFixed(2).replace('.',',')})</li>`))}
+    <h3>Insuficientes</h3>${lista(fin.filter(x=>x.r.mf<6).map(x=>`<li>${esc(x.p.nome)} (${x.r.mf.toFixed(2).replace('.',',')})</li>`))}
+    <h3>Não submetidos ao TAF</h3>${lista(rs.filter(x=>x.p.situacao==='ausente').map(x=>`<li>${esc(x.p.nome)} – ${esc(x.p.just||'sem justificativa')}</li>`))}
+    ${a.obs?`<p><b>Observações:</b> ${esc(a.obs)}</p>`:''}
+    <p><b>Comissão de aplicação:</b> ${esc(a.comissao)}</p>
+    <div class="ass"><div>Membro</div><div>Membro</div><div>Membro (Ed. Física)</div></div>`;
+  print();
+}
+$('#bk-file').onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  try{
+    const d=JSON.parse(await f.text()); if(!Array.isArray(d.avaliacoes)&&!(d.saude&&typeof d.saude==='object')) throw 0; let n=0;
+    for(const [id,s] of Object.entries(d.saude||{})) if(s&&Array.isArray(s.medidas)){juntarSaude(id,s);n++}
+    for(const a of d.avaliacoes||[]){
+      if(!a?.id||!Array.isArray(a.pessoas)) continue;
+      const i=db.avaliacoes.findIndex(x=>x.id===a.id);
+      if(i>=0){if(!confirm(`Substituir "${a.titulo}" pela versão do backup?`))continue;db.avaliacoes[i]=a}else db.avaliacoes.push(a);
+      n++;
+    }
+    db.atual=db.atual||db.avaliacoes[0]?.id||null; save(); render(); alert(n+' item(ns) restaurado(s).');
+  }catch{alert('Arquivo de backup inválido.')}
+  e.target.value='';
+};
+
+render();
+</script>
+</body>
+</html>
